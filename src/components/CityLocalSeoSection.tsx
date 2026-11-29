@@ -1205,12 +1205,13 @@ export const CityLocalSeoSection: React.FC<CityLocalSeoSectionProps> = ({ lang, 
             {/* Direct CTA Button in Header - Full Width / Auto */}
             <div className="flex items-center w-full sm:w-auto shrink-0 self-start lg:self-center">
               <a
-                href={`tel:${ASTROLOGER_INFO.phonePrimary}`}
-                className="w-full sm:w-auto h-11 px-5 sm:px-6 inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#f99c00] to-[#fcbb00] hover:from-[#e08b00] hover:to-[#e5a800] text-black font-extrabold rounded-xl text-xs sm:text-sm shadow-md transition-all active:scale-95 text-center whitespace-nowrap"
+                href={`tel:${ASTROLOGER_INFO.phoneRaw}`}
+                className="w-full sm:w-auto h-11 px-5 sm:px-6 inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#f99c00] to-[#fcbb00] hover:from-[#e08b00] hover:to-[#e5a800] text-black font-black rounded-xl text-sm sm:text-base shadow-md transition-all active:scale-95 text-center whitespace-nowrap"
+                title={ASTROLOGER_INFO.phonePrimary}
               >
-                <Phone className="w-4 h-4 text-black shrink-0 animate-pulse" />
-                <span className="leading-none pt-0.5">
-                  {lang === 'en' ? `${selectedCity.ctaPhoneTextEn}: ${ASTROLOGER_INFO.phonePrimary}` : `${selectedCity.ctaPhoneTextHi}: ${ASTROLOGER_INFO.phonePrimary}`}
+                <Phone className="w-4 h-4 text-black shrink-0" />
+                <span className="phone-crisp tracking-wide leading-none">
+                  {ASTROLOGER_INFO.phonePrimary}
                 </span>
               </a>
             </div>
@@ -1312,11 +1313,12 @@ export const CityLocalSeoSection: React.FC<CityLocalSeoSectionProps> = ({ lang, 
 
               <div>
                 <a
-                  href={`tel:${ASTROLOGER_INFO.phonePrimary}`}
-                  className="w-full bg-gradient-to-r from-[#f99c00] to-[#fcbb00] hover:from-[#e08b00] hover:to-[#e5a800] text-black font-extrabold py-2.5 px-3 rounded-xl text-xs sm:text-sm text-center shadow-md flex items-center justify-center gap-1.5"
+                  href={`tel:${ASTROLOGER_INFO.phoneRaw}`}
+                  className="w-full bg-gradient-to-r from-[#f99c00] to-[#fcbb00] hover:from-[#e08b00] hover:to-[#e5a800] text-black font-black py-3 px-4 rounded-xl text-sm sm:text-base text-center shadow-md inline-flex items-center justify-center gap-2 whitespace-nowrap"
+                  title={ASTROLOGER_INFO.phonePrimary}
                 >
-                  <Phone className="w-4 h-4 text-black animate-pulse" />
-                  <span>पंडित जी से सीधा संपर्क व परामर्श: {ASTROLOGER_INFO.phonePrimary}</span>
+                  <Phone className="w-4 h-4 text-black shrink-0" />
+                  <span className="phone-crisp tracking-wide leading-none">{ASTROLOGER_INFO.phonePrimary}</span>
                 </a>
               </div>
             </div>

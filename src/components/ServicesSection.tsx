@@ -465,12 +465,12 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                     {/* Direct Call to Action Button */}
                     <div className="pt-3.5 border-t border-white/10 flex items-center mt-auto">
                       <a
-                        href={`tel:${ASTROLOGER_INFO.phonePrimary}`}
-                        className="w-full font-black py-3 sm:py-2.5 rounded-xl text-sm transition-all text-center border flex items-center justify-center gap-2 shadow-md bg-gradient-to-r from-[#f99c00] to-[#fcbb00] hover:from-[#fcbb00] hover:to-[#ffd236] text-black border-amber-200 active:scale-95"
-                        title={`पंडित जी से सीधा संपर्क: ${ASTROLOGER_INFO.phonePrimary}`}
+                        href={`tel:${ASTROLOGER_INFO.phoneRaw}`}
+                        className="w-full font-black py-3 sm:py-2.5 px-4 rounded-xl text-base sm:text-sm transition-all text-center border flex items-center justify-center gap-2 shadow-md bg-gradient-to-r from-[#f99c00] to-[#fcbb00] hover:from-[#fcbb00] hover:to-[#ffd236] text-black border-amber-200 active:scale-95 whitespace-nowrap"
+                        title={ASTROLOGER_INFO.phonePrimary}
                       >
-                        <Phone className="w-4 h-4 text-black shrink-0" />
-                        <span>सीधा फोन लगाएं: {ASTROLOGER_INFO.phonePrimary}</span>
+                        <Phone className="w-4 h-4 text-black fill-black shrink-0" />
+                        <span className="phone-crisp tracking-wide leading-none">{ASTROLOGER_INFO.phonePrimary}</span>
                       </a>
                     </div>
                   </div>
@@ -507,11 +507,12 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
 
         <div className="flex items-center gap-3 shrink-0 w-full sm:w-auto justify-center">
           <a
-            href={`tel:${ASTROLOGER_INFO.phonePrimary}`}
-            className="w-full sm:w-auto justify-center bg-gradient-to-r from-[#f99c00] via-[#fcbb00] to-[#ffd236] hover:from-[#fcbb00] hover:to-[#ffd236] text-black font-black px-6 py-3 rounded-full text-xs sm:text-sm transition-all shadow-[0_0_25px_rgba(249,156,0,0.35)] border border-amber-200 flex items-center gap-2"
+            href={`tel:${ASTROLOGER_INFO.phoneRaw}`}
+            className="w-full sm:w-auto justify-center bg-gradient-to-r from-[#f99c00] via-[#fcbb00] to-[#ffd236] hover:from-[#fcbb00] hover:to-[#ffd236] text-black font-black px-6 py-3 rounded-full text-sm sm:text-base transition-all shadow-[0_0_25px_rgba(249,156,0,0.35)] border border-amber-200 inline-flex items-center gap-2 whitespace-nowrap"
+            title={ASTROLOGER_INFO.phonePrimary}
           >
-            <Phone className="w-4 h-4 text-black animate-pulse" />
-            <span>{lang === 'en' ? `Call Pandit Ji Directly: ${ASTROLOGER_INFO.phonePrimary}` : lang === 'hi' ? `सीधा कॉल करें: ${ASTROLOGER_INFO.phonePrimary}` : `સીધો કોલ કરો: ${ASTROLOGER_INFO.phonePrimary}`}</span>
+            <Phone className="w-4 h-4 text-black fill-black shrink-0" />
+            <span className="phone-crisp tracking-wide leading-none">{ASTROLOGER_INFO.phonePrimary}</span>
           </a>
         </div>
       </div>

@@ -253,23 +253,19 @@ export const PanditJiBioCard: React.FC<PanditJiBioCardProps> = ({ lang }) => {
               </span>
             </div>
 
-            {/* Action Call-to-Action Buttons */}
+            {/* Action Call-to-Action Button */}
             <div className="pt-3">
               <a
-                href={`tel:${ASTROLOGER_INFO.phonePrimary}`}
-                className="w-full inline-flex items-center justify-center gap-3 bg-gradient-to-r from-[#f99c00] via-[#fcbb00] to-[#ffd236] hover:from-[#fcbb00] hover:to-[#ffd236] text-black font-extrabold px-6 py-4 rounded-2xl text-sm sm:text-base transition-all shadow-xl hover:scale-[1.01] active:scale-[0.98] border-2 border-amber-200 text-center"
+                href={`tel:${ASTROLOGER_INFO.phoneRaw}`}
+                className="w-full inline-flex items-center justify-center gap-3 bg-gradient-to-r from-[#f99c00] via-[#fcbb00] to-[#ffd236] hover:from-[#fcbb00] hover:to-[#ffd236] text-black font-extrabold px-6 py-4 rounded-2xl transition-all shadow-xl hover:scale-[1.01] active:scale-[0.98] border-2 border-amber-200 text-center whitespace-nowrap"
+                title={ASTROLOGER_INFO.phonePrimary}
               >
                 <div className="w-9 h-9 rounded-full bg-black/15 flex items-center justify-center shrink-0">
-                  <Phone className="w-5 h-5 text-black animate-pulse" />
+                  <Phone className="w-5 h-5 text-black fill-black" />
                 </div>
-                <div className="text-left leading-tight">
-                  <div className="text-xs uppercase tracking-wider text-black/80 font-bold">
-                    पंडित जी से फोन पर सीधा परामर्श लें (Direct Call)
-                  </div>
-                  <div className="phone-crisp text-base sm:text-lg font-black tracking-wider text-black">
-                    {ASTROLOGER_INFO.phonePrimary}
-                  </div>
-                </div>
+                <span className="phone-crisp text-lg sm:text-xl font-black tracking-wider text-black leading-none">
+                  {ASTROLOGER_INFO.phonePrimary}
+                </span>
               </a>
             </div>
 

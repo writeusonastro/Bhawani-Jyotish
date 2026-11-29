@@ -58,26 +58,15 @@ export const FloatingActions: React.FC<FloatingActionsProps> = ({
           {/* Main Direct Call Button */}
           <a
             href={`tel:${ASTROLOGER_INFO.phoneRaw || '+919909087902'}`}
-            className="col-span-8 relative overflow-hidden flex items-center justify-start gap-2 bg-gradient-to-r from-[#0B2545] via-[#133E7C] to-[#081B33] hover:from-[#133E7C] hover:to-[#0B2545] text-white py-2 px-2.5 rounded-xl shadow-lg shadow-slate-950/70 border-2 border-amber-300 active:scale-98 transition-transform"
-            title={`पंडित जी को सीधे कॉल करें: ${ASTROLOGER_INFO.phonePrimary}`}
+            className="col-span-8 relative overflow-hidden flex items-center justify-center gap-2.5 bg-gradient-to-r from-[#0B2545] via-[#133E7C] to-[#081B33] hover:from-[#133E7C] hover:to-[#0B2545] text-white py-2.5 px-3 rounded-xl shadow-lg shadow-slate-950/70 border-2 border-amber-300 active:scale-98 transition-transform whitespace-nowrap"
+            title={ASTROLOGER_INFO.phonePrimary}
           >
             <div className="relative flex items-center justify-center w-8 h-8 rounded-full bg-white text-[#0B2545] shadow-md shrink-0">
               <PhoneCall className="w-4 h-4 fill-current" />
             </div>
-
-            <div className="flex flex-col items-start leading-tight min-w-0 flex-1">
-              <div className="flex items-center gap-1.5 w-full">
-                <span className="font-mukta text-[14px] font-extrabold text-amber-300 tracking-wide truncate">
-                  {lang === 'en' ? 'Direct Call' : lang === 'hi' ? 'सीधा कॉल करें' : 'સીધો કોલ કરો'}
-                </span>
-                <span className="text-[10.5px] bg-white/20 text-amber-200 px-1.5 py-0.2 rounded font-outfit font-bold leading-tight border border-amber-300/40 shrink-0">
-                  Global
-                </span>
-              </div>
-              <span className="text-[15.5px] phone-crisp font-black text-white tracking-wide truncate leading-tight drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
-                {ASTROLOGER_INFO.phonePrimary}
-              </span>
-            </div>
+            <span className="text-[16px] phone-crisp font-black text-white tracking-wide leading-none drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
+              {ASTROLOGER_INFO.phonePrimary}
+            </span>
           </a>
 
           {/* WhatsApp Direct Chat Button */}
@@ -129,26 +118,15 @@ export const FloatingActions: React.FC<FloatingActionsProps> = ({
         <div className="relative">
           <a
             href={`tel:${ASTROLOGER_INFO.phoneRaw || '+919909087902'}`}
-            className="relative flex items-center gap-3 bg-gradient-to-r from-[#0B2545] via-[#133E7C] to-[#081B33] text-white py-2.5 px-5 rounded-full shadow-[0_8px_25px_rgba(11,37,69,0.5)] border-2 border-amber-300 transition-transform duration-200 hover:scale-105 active:scale-95"
-            title={`पंडित जी को सीधे फोन करें (India & International): ${ASTROLOGER_INFO.phonePrimary}`}
+            className="relative flex items-center justify-center gap-2.5 bg-gradient-to-r from-[#0B2545] via-[#133E7C] to-[#081B33] text-white py-2.5 px-5 rounded-full shadow-[0_8px_25px_rgba(11,37,69,0.5)] border-2 border-amber-300 transition-transform duration-200 hover:scale-105 active:scale-95 whitespace-nowrap"
+            title={ASTROLOGER_INFO.phonePrimary}
           >
             <span className="relative flex items-center justify-center w-8 h-8 rounded-full bg-white text-[#0B2545] shadow-xs shrink-0">
               <PhoneCall className="w-4 h-4 fill-current" />
             </span>
-
-            <div className="flex flex-col items-start leading-tight text-left">
-              <div className="flex items-center gap-1.5">
-                <span className="font-mukta text-xs sm:text-sm font-extrabold text-amber-300 tracking-wide whitespace-nowrap">
-                  {lang === 'en' ? 'Direct Phone Call' : lang === 'hi' ? 'सीधा कॉल करें' : 'સીધો કોલ કરો'}
-                </span>
-                <span className="text-[10px] bg-white/20 text-amber-200 px-1.5 py-0.2 rounded-xs font-outfit font-bold border border-amber-300/40">
-                  India & Abroad
-                </span>
-              </div>
-              <span className="text-sm sm:text-base phone-crisp font-black text-white tracking-wide whitespace-nowrap drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
-                {ASTROLOGER_INFO.phonePrimary}
-              </span>
-            </div>
+            <span className="text-base phone-crisp font-black text-white tracking-wide leading-none drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
+              {ASTROLOGER_INFO.phonePrimary}
+            </span>
           </a>
         </div>
       </div>

@@ -978,11 +978,12 @@ export const GunMilan: React.FC<GunMilanProps> = ({ lang, isDark = false }) => {
                 </div>
 
                 <a
-                  href={`tel:${ASTROLOGER_INFO.phonePrimary}`}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#FF671F] to-[#CC5218] hover:from-[#E05312] hover:to-[#993D12] text-white font-yatra font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-md transition-all hover:scale-105 active:scale-95 whitespace-nowrap text-center"
+                  href={`tel:${ASTROLOGER_INFO.phoneRaw}`}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#FF671F] to-[#CC5218] hover:from-[#E05312] hover:to-[#993D12] text-white font-black text-sm sm:text-base px-5 py-2.5 rounded-xl shadow-md transition-all hover:scale-105 active:scale-95 whitespace-nowrap text-center"
+                  title={ASTROLOGER_INFO.phonePrimary}
                 >
-                  <Phone className="w-4 h-4 fill-current" />
-                  <span>सीधे फोन करें: {ASTROLOGER_INFO.phonePrimary}</span>
+                  <Phone className="w-4 h-4 fill-current shrink-0" />
+                  <span className="phone-crisp tracking-wide leading-none">{ASTROLOGER_INFO.phonePrimary}</span>
                 </a>
               </div>
 
@@ -1166,11 +1167,12 @@ export const GunMilan: React.FC<GunMilanProps> = ({ lang, isDark = false }) => {
                 </button>
 
                 <a
-                  href={`tel:${ASTROLOGER_INFO.phonePrimary}`}
-                  className="flex-1 bg-gradient-to-r from-[#f99c00] via-[#fcbb00] to-[#ffd236] hover:from-[#fcbb00] hover:to-[#ffd236] text-black font-extrabold py-3 px-4 rounded-xl text-xs sm:text-sm transition-all shadow-md flex items-center justify-center gap-2 text-center"
+                  href={`tel:${ASTROLOGER_INFO.phoneRaw}`}
+                  className="flex-1 bg-gradient-to-r from-[#f99c00] via-[#fcbb00] to-[#ffd236] hover:from-[#fcbb00] hover:to-[#ffd236] text-black font-black py-3 px-5 rounded-xl text-sm sm:text-base transition-all shadow-md inline-flex items-center justify-center gap-2 text-center whitespace-nowrap"
+                  title={ASTROLOGER_INFO.phonePrimary}
                 >
-                  <Phone className="w-4 h-4 text-black animate-pulse" />
-                  <span>पंडित जी से सीधा परामर्श लें: {ASTROLOGER_INFO.phonePrimary}</span>
+                  <Phone className="w-4 h-4 text-black shrink-0" />
+                  <span className="phone-crisp tracking-wide leading-none">{ASTROLOGER_INFO.phonePrimary}</span>
                 </a>
               </div>
 

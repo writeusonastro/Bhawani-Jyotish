@@ -157,12 +157,12 @@ export const Header: React.FC<HeaderProps> = ({
 
               {/* Direct Phone Call Button */}
               <a 
-                href={`tel:${ASTROLOGER_INFO.phonePrimary}`}
-                className="flex items-center gap-1 min-[430px]:gap-1.5 font-black text-black hover:text-black transition-all bg-gradient-to-r from-[#f99c00] via-[#fcbb00] to-[#ffd236] hover:scale-105 border border-amber-300 px-2 min-[430px]:px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-md sm:rounded-lg shadow-sm text-[12.5px] sm:text-[13px] whitespace-nowrap shrink-0 group font-yatra"
-                title={`पंडिट जी को सीधे कॉल करें: ${ASTROLOGER_INFO.phonePrimary}`}
+                href={`tel:${ASTROLOGER_INFO.phoneRaw}`}
+                className="inline-flex items-center justify-center gap-1.5 font-black text-black transition-all bg-gradient-to-r from-[#f99c00] via-[#fcbb00] to-[#ffd236] hover:scale-105 border border-amber-300 px-2.5 sm:px-3 py-1 rounded-md sm:rounded-lg shadow-sm text-[13px] sm:text-[13.5px] whitespace-nowrap shrink-0"
+                title={ASTROLOGER_INFO.phonePrimary}
               >
-                <Phone className="w-3 h-3 min-[430px]:w-3.5 min-[430px]:h-3.5 text-black animate-pulse shrink-0 fill-black" />
-                <span className="phone-crisp tracking-tight min-[430px]:tracking-wide text-black font-black">
+                <Phone className="w-3.5 h-3.5 text-black shrink-0 fill-black" />
+                <span className="phone-crisp tracking-wide text-black font-black leading-none">
                   <span className="inline min-[430px]:hidden">{ASTROLOGER_INFO.phonePrimary.replace('+91 ', '')}</span>
                   <span className="hidden min-[430px]:inline">{ASTROLOGER_INFO.phonePrimary}</span>
                 </span>
@@ -291,11 +291,12 @@ export const Header: React.FC<HeaderProps> = ({
           {/* On Desktop only, show the quick action call button inline with brand */}
           <div className="hidden md:flex items-center gap-2.5 shrink-0">
             <a
-              href={`tel:${ASTROLOGER_INFO.phonePrimary}`}
-              className="flex items-center justify-center gap-2 bg-gradient-to-r from-[#f99c00] via-[#fcbb00] to-[#ffd236] hover:from-[#fcbb00] hover:to-[#ffd236] text-black font-yatra tracking-wide px-5 py-2 rounded-xl text-sm transition-all shadow-[0_0_20px_rgba(249,156,0,0.35)] border border-amber-200 hover:scale-105 active:scale-95 text-center font-black"
+              href={`tel:${ASTROLOGER_INFO.phoneRaw}`}
+              className="inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-[#f99c00] via-[#fcbb00] to-[#ffd236] hover:from-[#fcbb00] hover:to-[#ffd236] text-black px-5 py-2.5 rounded-xl text-base transition-all shadow-[0_0_20px_rgba(249,156,0,0.35)] border border-amber-200 hover:scale-105 active:scale-95 whitespace-nowrap"
+              title={ASTROLOGER_INFO.phonePrimary}
             >
-              <Phone className="w-4 h-4 text-black shrink-0 animate-pulse" />
-              <span>पंडित जी से सीधा संपर्क: {ASTROLOGER_INFO.phonePrimary}</span>
+              <Phone className="w-4 h-4 text-black shrink-0 fill-black" />
+              <span className="phone-crisp font-black tracking-wide leading-none">{ASTROLOGER_INFO.phonePrimary}</span>
             </a>
           </div>
         </div>
@@ -308,11 +309,12 @@ export const Header: React.FC<HeaderProps> = ({
         {/* Mobile Action Call Banner */}
         <div className="block md:hidden max-w-7xl mx-auto px-2.5 py-2 border-b border-white/10 bg-[#070b1e]">
           <a
-            href={`tel:${ASTROLOGER_INFO.phonePrimary}`}
-            className="flex items-center justify-center gap-2 bg-gradient-to-r from-[#f99c00] via-[#fcbb00] to-[#ffd236] text-black font-yatra tracking-wide px-3 py-2.5 rounded-xl text-[15px] shadow-[0_0_15px_rgba(249,156,0,0.3)] border border-amber-200 active:scale-95 text-center font-black w-full leading-snug"
+            href={`tel:${ASTROLOGER_INFO.phoneRaw}`}
+            className="flex items-center justify-center gap-2.5 bg-gradient-to-r from-[#f99c00] via-[#fcbb00] to-[#ffd236] text-black px-4 py-2.5 rounded-xl text-[17px] shadow-[0_0_15px_rgba(249,156,0,0.3)] border border-amber-200 active:scale-95 text-center w-full whitespace-nowrap"
+            title={ASTROLOGER_INFO.phonePrimary}
           >
-            <Phone className="w-4 h-4 text-black shrink-0 animate-pulse" />
-            <span>सीधा संपर्क व परामर्श: {ASTROLOGER_INFO.phonePrimary}</span>
+            <Phone className="w-4 h-4 text-black shrink-0 fill-black" />
+            <span className="phone-crisp font-black tracking-wide leading-none">{ASTROLOGER_INFO.phonePrimary}</span>
           </a>
         </div>
 

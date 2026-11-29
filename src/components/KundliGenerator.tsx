@@ -354,11 +354,12 @@ export const KundliGenerator: React.FC<KundliGeneratorProps> = ({ lang, onAskAI,
                 </div>
 
                 <a
-                  href={`tel:${ASTROLOGER_INFO.phonePrimary}`}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#FF671F] to-[#CC5218] hover:from-[#E05312] hover:to-[#993D12] text-white font-yatra font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-md transition-all hover:scale-105 active:scale-95 whitespace-nowrap text-center"
+                  href={`tel:${ASTROLOGER_INFO.phoneRaw}`}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#FF671F] to-[#CC5218] hover:from-[#E05312] hover:to-[#993D12] text-white font-black text-sm sm:text-base px-5 py-2.5 rounded-xl shadow-md transition-all hover:scale-105 active:scale-95 whitespace-nowrap text-center"
+                  title={ASTROLOGER_INFO.phonePrimary}
                 >
-                  <Phone className="w-4 h-4 fill-current" />
-                  <span>सीधे फोन करें: {ASTROLOGER_INFO.phonePrimary}</span>
+                  <Phone className="w-4 h-4 fill-current shrink-0" />
+                  <span className="phone-crisp tracking-wide leading-none">{ASTROLOGER_INFO.phonePrimary}</span>
                 </a>
               </div>
 
@@ -1337,11 +1338,12 @@ export const KundliGenerator: React.FC<KundliGeneratorProps> = ({ lang, onAskAI,
                       </span>
                       <div className="flex items-center gap-2">
                         <a
-                          href={`tel:${ASTROLOGER_INFO.phonePrimary.replace(/[^0-9+]/g, '')}`}
-                          className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#991b1b] hover:bg-[#7f1d1d] text-white shadow-xs"
+                          href={`tel:${ASTROLOGER_INFO.phoneRaw}`}
+                          className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-black bg-[#991b1b] hover:bg-[#7f1d1d] text-white shadow-xs whitespace-nowrap"
+                          title={ASTROLOGER_INFO.phonePrimary}
                         >
-                          <Phone className="w-3.5 h-3.5 animate-pulse" />
-                          <span>पंडित जी को कॉल करें: {ASTROLOGER_INFO.phonePrimary}</span>
+                          <Phone className="w-4 h-4 shrink-0" />
+                          <span className="phone-crisp tracking-wide leading-none">{ASTROLOGER_INFO.phonePrimary}</span>
                         </a>
                       </div>
                     </div>
@@ -1361,11 +1363,12 @@ export const KundliGenerator: React.FC<KundliGeneratorProps> = ({ lang, onAskAI,
                 </button>
 
                 <a
-                  href={`tel:${ASTROLOGER_INFO.phonePrimary}`}
-                  className="bg-gradient-to-r from-[#f99c00] via-[#fcbb00] to-[#ffd236] hover:from-[#fcbb00] hover:to-[#ffd236] text-black font-yatra font-bold py-3 px-5 rounded-xl text-xs sm:text-sm transition-all flex items-center justify-center gap-2 shadow-md hover:scale-105 active:scale-95"
+                  href={`tel:${ASTROLOGER_INFO.phoneRaw}`}
+                  className="bg-gradient-to-r from-[#f99c00] via-[#fcbb00] to-[#ffd236] hover:from-[#fcbb00] hover:to-[#ffd236] text-black font-black py-3 px-5 rounded-xl text-sm sm:text-base transition-all inline-flex items-center justify-center gap-2 shadow-md hover:scale-105 active:scale-95 whitespace-nowrap"
+                  title={ASTROLOGER_INFO.phonePrimary}
                 >
-                  <Phone className="w-4 h-4 text-black animate-pulse" />
-                  <span>पंडित जी से सीधा फोन परामर्श</span>
+                  <Phone className="w-4 h-4 text-black shrink-0" />
+                  <span className="phone-crisp tracking-wide leading-none">{ASTROLOGER_INFO.phonePrimary}</span>
                 </a>
               </div>
             </div>

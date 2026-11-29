@@ -354,11 +354,12 @@ export const DoshNivaranGuide: React.FC<DoshGuideProps> = ({ lang, isDark = fals
           </div>
 
           <a
-            href={`tel:${ASTROLOGER_INFO.phonePrimary}`}
-            className="bg-gradient-to-r from-[#f99c00] to-[#fcbb00] hover:from-[#fcbb00] hover:to-[#ffd236] text-black font-bold px-6 py-2.5 rounded-xl text-xs sm:text-sm transition-all shadow-md shrink-0 flex items-center gap-2"
+            href={`tel:${ASTROLOGER_INFO.phoneRaw}`}
+            className="bg-gradient-to-r from-[#f99c00] to-[#fcbb00] hover:from-[#fcbb00] hover:to-[#ffd236] text-black font-black px-5 py-2.5 rounded-xl text-sm sm:text-base transition-all shadow-md shrink-0 inline-flex items-center justify-center gap-2 whitespace-nowrap"
+            title={ASTROLOGER_INFO.phonePrimary}
           >
-            <Phone className="w-4 h-4 text-black animate-pulse" />
-            <span>दोष निवारण सलाह हेतु कॉल करें: {ASTROLOGER_INFO.phonePrimary}</span>
+            <Phone className="w-4 h-4 text-black fill-black shrink-0" />
+            <span className="phone-crisp tracking-wide leading-none">{ASTROLOGER_INFO.phonePrimary}</span>
           </a>
         </div>
 
@@ -425,12 +426,12 @@ export const DoshNivaranGuide: React.FC<DoshGuideProps> = ({ lang, isDark = fals
 
           <div className="flex flex-wrap sm:flex-nowrap items-center justify-center sm:justify-end gap-2.5 shrink-0">
             <a
-              href={`tel:${ASTROLOGER_INFO.phonePrimary}`}
-              className="bg-[#FF671F] hover:bg-[#CC5218] text-white font-bold px-3.5 sm:px-4 py-2.5 rounded-xl transition-all flex items-center justify-center gap-2 shadow-sm whitespace-nowrap text-xs sm:text-sm shrink-0"
-              title={`पंडित जी को सीधे कॉल करें: ${ASTROLOGER_INFO.phonePrimary}`}
+              href={`tel:${ASTROLOGER_INFO.phoneRaw}`}
+              className="bg-[#FF671F] hover:bg-[#CC5218] text-white font-black px-4 py-2.5 rounded-xl transition-all inline-flex items-center justify-center gap-2 shadow-sm whitespace-nowrap text-sm shrink-0"
+              title={ASTROLOGER_INFO.phonePrimary}
             >
-              <Phone className="w-4 h-4 shrink-0 text-white" />
-              <span className="whitespace-nowrap phone-crisp font-black tracking-wider text-white drop-shadow-xs">{ASTROLOGER_INFO.phonePrimary}</span>
+              <Phone className="w-4 h-4 shrink-0 text-white fill-current" />
+              <span className="whitespace-nowrap phone-crisp font-black tracking-wide leading-none text-white">{ASTROLOGER_INFO.phonePrimary}</span>
             </a>
           </div>
         </div>

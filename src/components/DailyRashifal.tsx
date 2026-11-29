@@ -624,11 +624,12 @@ export const DailyRashifal: React.FC<DailyRashifalProps> = ({ lang, onSelectRash
 
               <div className="flex flex-col gap-2">
                 <a
-                  href={`tel:${ASTROLOGER_INFO.phonePrimary}`}
-                  className="w-full bg-gradient-to-r from-[#f99c00] via-[#fcbb00] to-[#ffd236] hover:from-[#fcbb00] hover:to-[#ffd236] text-black font-yatra font-black py-2.5 rounded-xl text-xs sm:text-sm transition-all shadow-md flex items-center justify-center gap-2 hover:scale-[1.01] active:scale-95"
+                  href={`tel:${ASTROLOGER_INFO.phoneRaw}`}
+                  className="w-full bg-gradient-to-r from-[#f99c00] via-[#fcbb00] to-[#ffd236] hover:from-[#fcbb00] hover:to-[#ffd236] text-black font-black py-3 px-4 rounded-xl text-sm sm:text-base transition-all shadow-md inline-flex items-center justify-center gap-2 hover:scale-[1.01] active:scale-95 whitespace-nowrap"
+                  title={ASTROLOGER_INFO.phonePrimary}
                 >
-                  <Phone className="w-4 h-4 text-black animate-pulse" />
-                  <span>पंडित जी से सीधा संपर्क: {ASTROLOGER_INFO.phonePrimary}</span>
+                  <Phone className="w-4 h-4 text-black shrink-0" />
+                  <span className="phone-crisp tracking-wide leading-none">{ASTROLOGER_INFO.phonePrimary}</span>
                 </a>
               </div>
             </div>

@@ -226,19 +226,15 @@ export const Hero: React.FC<HeroProps> = ({ setActiveTab, lang, isDark = true, o
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-3 w-full max-w-xl mx-auto">
             <a
               href={`tel:${ASTROLOGER_INFO.phoneRaw || '+919909087902'}`}
-              className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-3.5 bg-gradient-to-r from-[#f99c00] via-[#fcbb00] to-[#ffd236] hover:from-[#fcbb00] hover:to-[#ffd236] text-black px-5 sm:px-7 py-3 rounded-2xl shadow-[0_0_30px_rgba(249,156,0,0.35)] transition-all hover:scale-105 active:scale-95 border-2 border-amber-200 text-center group"
+              className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-3 bg-gradient-to-r from-[#f99c00] via-[#fcbb00] to-[#ffd236] hover:from-[#fcbb00] hover:to-[#ffd236] text-black px-6 sm:px-7 py-3.5 rounded-2xl shadow-[0_0_30px_rgba(249,156,0,0.35)] transition-all hover:scale-105 active:scale-95 border-2 border-amber-200 text-center group whitespace-nowrap"
+              title={ASTROLOGER_INFO.phonePrimary}
             >
-              <div className="w-10 h-10 rounded-full bg-black text-[#ffd236] flex items-center justify-center shadow-md shrink-0 group-hover:rotate-12 transition-transform">
-                <Phone className="w-5 h-5 fill-current animate-bounce" />
+              <div className="w-9 h-9 rounded-full bg-black text-[#ffd236] flex items-center justify-center shadow-md shrink-0 group-hover:rotate-12 transition-transform">
+                <Phone className="w-5 h-5 fill-current" />
               </div>
-              <div className="flex flex-col items-start text-left leading-tight">
-                <span className="text-xs sm:text-sm text-black/80 font-bold uppercase tracking-wider">
-                  {lang === 'en' ? 'Direct Phone Consultation' : 'सीधा फोन पर बात करें'}
-                </span>
-                <span className="phone-crisp text-xl sm:text-2xl font-black text-black tracking-wider">
-                  {ASTROLOGER_INFO.phonePrimary}
-                </span>
-              </div>
+              <span className="phone-crisp text-xl sm:text-2xl font-black text-black tracking-wider leading-none">
+                {ASTROLOGER_INFO.phonePrimary}
+              </span>
             </a>
 
             <button
@@ -304,11 +300,12 @@ export const Hero: React.FC<HeroProps> = ({ setActiveTab, lang, isDark = true, o
 
             <div className="flex items-center gap-2 w-full sm:w-auto shrink-0 justify-end">
               <a
-                href={`tel:${ASTROLOGER_INFO.phonePrimary}`}
-                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#f99c00] via-[#fcbb00] to-[#ffd236] hover:from-[#fcbb00] hover:to-[#ffd236] text-black text-sm sm:text-base font-bold px-4 py-2.5 rounded-xl shadow-md transition-all active:scale-95 font-yatra"
+                href={`tel:${ASTROLOGER_INFO.phoneRaw}`}
+                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#f99c00] via-[#fcbb00] to-[#ffd236] hover:from-[#fcbb00] hover:to-[#ffd236] text-black text-sm sm:text-base font-black px-4 py-2.5 rounded-xl shadow-md transition-all active:scale-95 whitespace-nowrap"
+                title={ASTROLOGER_INFO.phonePrimary}
               >
-                <Phone className="w-4 h-4 text-black animate-pulse" />
-                <span>सीधा कॉल करें</span>
+                <Phone className="w-4 h-4 text-black fill-black shrink-0" />
+                <span className="phone-crisp tracking-wide leading-none">{ASTROLOGER_INFO.phonePrimary}</span>
               </a>
 
               {setActiveTab && (

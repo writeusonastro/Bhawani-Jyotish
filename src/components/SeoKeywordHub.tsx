@@ -611,11 +611,12 @@ export const SeoKeywordHub: React.FC<SeoKeywordHubProps> = ({ lang, setActiveTab
 
           <div className="flex items-center gap-2">
             <a
-              href={`tel:${ASTROLOGER_INFO.phonePrimary}`}
-              className="font-bold text-[#ffd236] hover:underline flex items-center gap-1.5"
+              href={`tel:${ASTROLOGER_INFO.phoneRaw}`}
+              className="font-black text-[#ffd236] hover:underline inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
+              title={ASTROLOGER_INFO.phonePrimary}
             >
-              <Phone className="w-3.5 h-3.5 text-[#f99c00] animate-pulse" />
-              <span>सीधा कॉल करें: {ASTROLOGER_INFO.phonePrimary}</span>
+              <Phone className="w-3.5 h-3.5 text-[#f99c00] shrink-0" />
+              <span className="phone-crisp tracking-wide leading-none">{ASTROLOGER_INFO.phonePrimary}</span>
             </a>
           </div>
         </div>

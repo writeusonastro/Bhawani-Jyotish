@@ -171,11 +171,11 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab, lang, onOpenLogoSt
             </h4>
             <div className="space-y-2.5 text-xs sm:text-sm text-white font-medium">
               <a
-                href={`tel:${ASTROLOGER_INFO.phonePrimary}`}
-                className="flex items-start gap-2 hover:text-[#ffd236] transition-colors text-white font-bold"
+                href={`tel:${ASTROLOGER_INFO.phoneRaw}`}
+                className="inline-flex items-center gap-2 hover:text-[#ffd236] transition-colors text-white font-bold whitespace-nowrap"
               >
-                <Phone className="w-4 h-4 text-[#f99c00] shrink-0 mt-0.5" />
-                <span className="phone-crisp tracking-wide text-[#ffd236]">{ASTROLOGER_INFO.phonePrimary}</span>
+                <Phone className="w-4 h-4 text-[#f99c00] shrink-0" />
+                <span className="phone-crisp tracking-wide text-[#ffd236] leading-none">{ASTROLOGER_INFO.phonePrimary}</span>
               </a>
 
               <div className="flex items-start gap-2 text-slate-300 font-medium">

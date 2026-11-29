@@ -88,11 +88,11 @@ export const QuickCallBackWidget: React.FC<QuickCallBackWidgetProps> = ({ lang, 
         {/* Direct Instant Call Alternative */}
         <a
           href={`tel:${ASTROLOGER_INFO.phoneRaw || '+919909087902'}`}
-          className="inline-flex items-center gap-2 bg-[#FF671F] hover:bg-[#E05312] text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-md transition-all hover:scale-105 active:scale-95 shrink-0 whitespace-nowrap"
-          title={`सीधा फोन लगाएं: ${ASTROLOGER_INFO.phonePrimary}`}
+          className="inline-flex items-center justify-center gap-2 bg-[#FF671F] hover:bg-[#E05312] text-white text-sm sm:text-base font-black px-5 py-2.5 rounded-xl shadow-md transition-all hover:scale-105 active:scale-95 shrink-0 whitespace-nowrap"
+          title={ASTROLOGER_INFO.phonePrimary}
         >
-          <Phone className="w-4 h-4 fill-current animate-bounce" />
-          <span>{lang === 'en' ? `Call Directly: ${ASTROLOGER_INFO.phonePrimary}` : `सीधा कॉल करें: ${ASTROLOGER_INFO.phonePrimary}`}</span>
+          <Phone className="w-4 h-4 fill-current shrink-0" />
+          <span className="phone-crisp tracking-wide leading-none">{ASTROLOGER_INFO.phonePrimary}</span>
         </a>
       </div>
 
@@ -118,10 +118,11 @@ export const QuickCallBackWidget: React.FC<QuickCallBackWidgetProps> = ({ lang, 
           <div className="pt-2">
             <a
               href={`tel:${ASTROLOGER_INFO.phoneRaw || '+919909087902'}`}
-              className="inline-flex items-center gap-2 bg-[#FF671F] text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow-md"
+              className="inline-flex items-center justify-center gap-2 bg-[#FF671F] hover:bg-[#E05312] text-white text-sm sm:text-base font-black px-5 py-2.5 rounded-xl shadow-md whitespace-nowrap"
+              title={ASTROLOGER_INFO.phonePrimary}
             >
-              <Phone className="w-4 h-4 fill-current" />
-              <span>{lang === 'en' ? `Need Urgent Answer? Call: ${ASTROLOGER_INFO.phonePrimary}` : `सीधा कॉल करें: ${ASTROLOGER_INFO.phonePrimary}`}</span>
+              <Phone className="w-4 h-4 fill-current shrink-0" />
+              <span className="phone-crisp tracking-wide leading-none">{ASTROLOGER_INFO.phonePrimary}</span>
             </a>
           </div>
         </div>

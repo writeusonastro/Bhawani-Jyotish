@@ -535,12 +535,13 @@ export const GemstoneRudrakshaFinder: React.FC<GemstoneRudrakshaFinderProps> = (
             {/* Consultation CTA */}
             <div className="pt-3 flex flex-wrap gap-3">
               <a
-                href={`tel:${ASTROLOGER_INFO.phonePrimary}`}
-                className="bg-gradient-to-r from-[#D9531E] via-[#FF671F] to-[#CC5218] hover:from-[#B84214] hover:to-[#D9531E] text-white font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm transition-all shadow-md flex items-center gap-1.5"
+                href={`tel:${ASTROLOGER_INFO.phoneRaw}`}
+                className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#D9531E] via-[#FF671F] to-[#CC5218] hover:from-[#B84214] hover:to-[#D9531E] text-white font-black px-5 py-2.5 rounded-xl text-sm sm:text-base transition-all shadow-md whitespace-nowrap"
+                title={ASTROLOGER_INFO.phonePrimary}
               >
-                <Phone className="w-4 h-4" />
-                <span>
-                  सीधा कॉल करें व रत्न परामर्श लें: {ASTROLOGER_INFO.phonePrimary}
+                <Phone className="w-4 h-4 shrink-0" />
+                <span className="phone-crisp tracking-wide leading-none">
+                  {ASTROLOGER_INFO.phonePrimary}
                 </span>
               </a>
             </div>

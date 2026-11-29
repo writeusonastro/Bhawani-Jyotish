@@ -950,11 +950,12 @@ export const InternationalConsultation: React.FC<InternationalConsultationProps>
 
             <div className="pt-2">
               <a
-                href={`tel:${ASTROLOGER_INFO.phonePrimary}`}
-                className="w-full bg-gradient-to-r from-[#f99c00] to-[#fcbb00] hover:from-[#e08b00] hover:to-[#e5a800] text-black font-extrabold py-3.5 px-4 rounded-xl text-xs sm:text-sm transition-all shadow-md flex items-center justify-center gap-2 whitespace-nowrap"
+                href={`tel:${ASTROLOGER_INFO.phoneRaw}`}
+                className="w-full bg-gradient-to-r from-[#f99c00] to-[#fcbb00] hover:from-[#e08b00] hover:to-[#e5a800] text-black font-black py-3.5 px-4 rounded-xl text-sm sm:text-base transition-all shadow-md flex items-center justify-center gap-2 whitespace-nowrap"
+                title={ASTROLOGER_INFO.phonePrimary}
               >
-                <Phone className="w-4 h-4 shrink-0 text-black animate-pulse" />
-                <span className="whitespace-nowrap font-black">सीधा अंतरराष्ट्रीय कॉल: +91 99090 87902</span>
+                <Phone className="w-4 h-4 shrink-0 text-black fill-black" />
+                <span className="phone-crisp tracking-wide leading-none whitespace-nowrap font-black">{ASTROLOGER_INFO.phonePrimary}</span>
               </a>
             </div>
           </div>
@@ -1020,12 +1021,13 @@ export const InternationalConsultation: React.FC<InternationalConsultationProps>
                     </div>
 
                     <a
-                      href={`tel:${ASTROLOGER_INFO.phonePrimary}`}
-                      className="w-full bg-gradient-to-r from-[#f99c00] to-[#fcbb00] hover:from-[#fcbb00] hover:to-[#ffd236] text-black font-extrabold py-2 px-3 rounded-xl text-xs transition-all shadow-sm flex items-center justify-center gap-1.5"
+                      href={`tel:${ASTROLOGER_INFO.phoneRaw}`}
+                      className="w-full bg-gradient-to-r from-[#f99c00] to-[#fcbb00] hover:from-[#fcbb00] hover:to-[#ffd236] text-black font-black py-2.5 px-3 rounded-xl text-sm transition-all shadow-sm flex items-center justify-center gap-2 whitespace-nowrap"
+                      title={ASTROLOGER_INFO.phonePrimary}
                     >
-                      <Phone className="w-3.5 h-3.5 text-black" />
-                      <span>
-                        परामर्श हेतु कॉल करें (+91 99090 87902)
+                      <Phone className="w-3.5 h-3.5 text-black fill-black shrink-0" />
+                      <span className="phone-crisp tracking-wide leading-none">
+                        {ASTROLOGER_INFO.phonePrimary}
                       </span>
                     </a>
                   </div>
@@ -1286,11 +1288,12 @@ export const InternationalConsultation: React.FC<InternationalConsultationProps>
                           </div>
 
                           <a
-                            href={`tel:${ASTROLOGER_INFO.phonePrimary}`}
-                            className="mt-2.5 inline-flex items-center justify-center gap-1.5 w-full py-1.5 px-3 rounded-xl bg-[#070b1e] hover:bg-[#121b44] text-[#ffd236] text-[11px] sm:text-xs font-bold transition-all shadow-xs border border-amber-500/30"
+                            href={`tel:${ASTROLOGER_INFO.phoneRaw}`}
+                            className="mt-2.5 inline-flex items-center justify-center gap-1.5 w-full py-2 px-3 rounded-xl bg-[#070b1e] hover:bg-[#121b44] text-[#ffd236] text-xs sm:text-sm font-black transition-all shadow-xs border border-amber-500/30 whitespace-nowrap"
+                            title={ASTROLOGER_INFO.phonePrimary}
                           >
                             <Phone className="w-3.5 h-3.5 text-[#f99c00] shrink-0" />
-                            <span>परामर्श हेतु कॉल करें</span>
+                            <span className="phone-crisp tracking-wide leading-none">{ASTROLOGER_INFO.phonePrimary}</span>
                           </a>
                         </div>
                       );

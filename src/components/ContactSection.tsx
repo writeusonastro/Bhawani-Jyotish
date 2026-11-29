@@ -159,10 +159,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
               <div className="space-y-2">
                 <a
-                  href={`tel:${ASTROLOGER_INFO.phonePrimary}`}
-                  className="block text-lg sm:text-xl lg:text-xl xl:text-2xl phone-crisp font-black text-[#ffd236] hover:text-[#fcbb00] transition-colors tracking-tight sm:tracking-normal whitespace-nowrap overflow-visible"
+                  href={`tel:${ASTROLOGER_INFO.phoneRaw}`}
+                  className="inline-flex items-center gap-2 text-lg sm:text-xl lg:text-xl xl:text-2xl phone-crisp font-black text-[#ffd236] hover:text-[#fcbb00] transition-colors tracking-wide whitespace-nowrap"
                 >
-                  {ASTROLOGER_INFO.phonePrimary}
+                  <Phone className="w-5 h-5 text-[#f99c00] shrink-0" />
+                  <span className="leading-none">{ASTROLOGER_INFO.phonePrimary}</span>
                 </a>
                 <p className="text-sm sm:text-base text-slate-300 font-bold flex items-center gap-1.5 flex-wrap">
                   <span className="whitespace-nowrap">{lang === 'en' ? 'Pandit Virendra Kumar Joshi' : lang === 'hi' ? 'पंडित श्री विरेंद्र कुमार जोशी' : 'પંડિત શ્રી વિરેન્દ્ર કુમાર જોશી'}</span>
@@ -173,11 +174,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
             <div className="pt-3 border-t border-white/10 flex items-center">
               <a
-                href={`tel:${ASTROLOGER_INFO.phonePrimary}`}
-                className="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#f99c00] to-[#fcbb00] hover:from-[#fcbb00] hover:to-[#ffd236] text-black text-sm font-bold px-4 py-3 rounded-xl shadow-md transition-all active:scale-95 text-center whitespace-nowrap"
+                href={`tel:${ASTROLOGER_INFO.phoneRaw}`}
+                className="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#f99c00] to-[#fcbb00] hover:from-[#fcbb00] hover:to-[#ffd236] text-black text-base font-black px-4 py-3 rounded-xl shadow-md transition-all active:scale-95 text-center whitespace-nowrap"
+                title={ASTROLOGER_INFO.phonePrimary}
               >
-                <Phone className="w-4 h-4 shrink-0 text-black animate-pulse" />
-                <span>सीधा कॉल करें: {ASTROLOGER_INFO.phonePrimary}</span>
+                <Phone className="w-4 h-4 shrink-0 text-black fill-black" />
+                <span className="phone-crisp tracking-wide leading-none">{ASTROLOGER_INFO.phonePrimary}</span>
               </a>
             </div>
           </div>
@@ -349,14 +351,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
           <div className="w-full max-w-xl flex items-center justify-center">
             <a
               id="contact-quick-call-btn"
-              href={`tel:${ASTROLOGER_INFO.phonePrimary}`}
-              className="w-full inline-flex items-center justify-center gap-2 sm:gap-3 bg-gradient-to-r from-[#f99c00] via-[#fcbb00] to-[#ffd236] hover:from-[#fcbb00] hover:to-[#ffd236] text-black py-4 px-6 rounded-2xl shadow-xl transition-all text-center border-2 border-amber-200 min-h-[54px] group whitespace-nowrap font-black"
+              href={`tel:${ASTROLOGER_INFO.phoneRaw}`}
+              className="w-full inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-[#f99c00] via-[#fcbb00] to-[#ffd236] hover:from-[#fcbb00] hover:to-[#ffd236] text-black py-4 px-6 rounded-2xl shadow-xl transition-all text-center border-2 border-amber-200 min-h-[54px] group whitespace-nowrap font-black"
+              title={ASTROLOGER_INFO.phonePrimary}
             >
-              <Phone className="w-5 h-5 text-black shrink-0 group-hover:scale-110 transition-transform animate-pulse" />
-              <span className="font-mukta font-extrabold text-base sm:text-lg tracking-normal whitespace-nowrap">
-                सीधा कॉल करें व परामर्श लें:
-              </span>
-              <span className="font-outfit font-black text-black tracking-wider text-base sm:text-lg whitespace-nowrap">
+              <Phone className="w-5 h-5 text-black fill-black shrink-0 group-hover:scale-110 transition-transform" />
+              <span className="phone-crisp font-black text-black tracking-wider text-lg sm:text-xl leading-none whitespace-nowrap">
                 {ASTROLOGER_INFO.phonePrimary}
               </span>
             </a>
