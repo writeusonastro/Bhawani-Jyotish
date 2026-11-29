@@ -40,9 +40,10 @@ const ServiceImageBanner: React.FC<{
 }> = ({ primarySrc, secondarySrc, alt }) => {
   const [activeIdx, setActiveIdx] = useState(0);
 
-  // Auto crossfade if secondary image is available
+  // Auto crossfade on desktop only (mobile saves CPU/battery; tap still toggles instantly)
   useEffect(() => {
     if (!secondarySrc) return;
+    if (typeof window !== 'undefined' && window.innerWidth < 640) return;
     const interval = setInterval(() => {
       setActiveIdx((prev) => (prev === 0 ? 1 : 0));
     }, 4500);
@@ -65,6 +66,7 @@ const ServiceImageBanner: React.FC<{
         alt={alt}
         loading="lazy"
         decoding="async"
+        fetchPriority="low"
         referrerPolicy="no-referrer"
         width={600}
         height={360}
@@ -72,22 +74,21 @@ const ServiceImageBanner: React.FC<{
           secondarySrc && activeIdx === 1 ? 'opacity-0 pointer-events-none' : 'opacity-100'
         }`}
       />
-      {secondarySrc && (
+      {secondarySrc && activeIdx === 1 && (
         <img
           src={secondarySrc}
           alt={`${alt} 2`}
           loading="lazy"
           decoding="async"
+          fetchPriority="low"
           referrerPolicy="no-referrer"
           width={600}
           height={360}
-          className={`w-full h-full object-cover group-hover:scale-108 transition-all duration-700 ease-out absolute inset-0 ${
-            activeIdx === 1 ? 'opacity-100' : 'opacity-0 pointer-events-none'
-          }`}
+          className="w-full h-full object-cover group-hover:scale-108 transition-all duration-700 ease-out absolute inset-0 opacity-100"
         />
       )}
       {secondarySrc && (
-        <div className="absolute top-2.5 left-2.5 z-20 flex items-center gap-1.5 bg-black/80 backdrop-blur-md px-2 py-1 rounded-full border border-amber-400/60 shadow-md">
+        <div className="absolute top-2.5 left-2.5 z-20 flex items-center gap-1.5 bg-black/85 md:backdrop-blur-md px-2 py-1 rounded-full border border-amber-400/60 shadow-md">
           <button
             type="button"
             onClick={(e) => {
@@ -412,7 +413,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
               <div
                 key={srv.id}
                 id={`service-${srv.id}`}
-                className="golden-border-beam-card group scroll-mt-24"
+                className="golden-border-beam-card content-visibility-auto group scroll-mt-24"
               >
                 <div className="golden-border-beam-inner text-slate-100 flex flex-col h-full">
                   {/* HD Image Banner with Cinematic Lighting & Badges */}
@@ -435,7 +436,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                     )}
 
                     {/* Floating Thematic Icon Medallion */}
-                    <div className="absolute bottom-2.5 left-4 w-11 h-11 rounded-xl flex items-center justify-center shadow-lg bg-[#070b1e]/95 text-[#ffd236] border-2 border-amber-400/60 backdrop-blur-md group-hover:border-amber-300 group-hover:scale-105 transition-all z-10">
+                    <div className="absolute bottom-2.5 left-4 w-11 h-11 rounded-xl flex items-center justify-center shadow-lg bg-[#070b1e]/95 text-[#ffd236] border-2 border-amber-400/60 md:backdrop-blur-md group-hover:border-amber-300 group-hover:scale-105 transition-transform z-10">
                       <IconComp className="w-5 h-5 text-[#ffd236]" />
                     </div>
                   </div>
@@ -468,7 +469,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                         className="w-full font-black py-3 sm:py-2.5 rounded-xl text-sm transition-all text-center border flex items-center justify-center gap-2 shadow-md bg-gradient-to-r from-[#f99c00] to-[#fcbb00] hover:from-[#fcbb00] hover:to-[#ffd236] text-black border-amber-200 active:scale-95"
                         title={`पंडित जी से सीधा संपर्क: ${ASTROLOGER_INFO.phonePrimary}`}
                       >
-                        <Phone className="w-4 h-4 text-black animate-pulse shrink-0" />
+                        <Phone className="w-4 h-4 text-black shrink-0" />
                         <span>सीधा फोन लगाएं: {ASTROLOGER_INFO.phonePrimary}</span>
                       </a>
                     </div>

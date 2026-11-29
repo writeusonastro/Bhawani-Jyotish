@@ -5,10 +5,9 @@ import {
   Briefcase, Users, Compass, Gem, Flame, Star, GraduationCap,
   Coins, Scale, Plane
 } from 'lucide-react';
-import { ASTROLOGER_INFO, ASTRO_SERVICES } from '../data/astrologyData';
+import { ASTROLOGER_INFO, TICKER_SERVICES } from '../data/brandConfig';
 import { AnimatedLogo } from './AnimatedLogo';
 import { VerifiedBadge } from './VerifiedBadge';
-import { RajputSymbol } from './RajputSymbol';
 import { Language } from '../types/astrology';
 
 const SERVICE_ICONS: Record<string, React.ElementType> = {
@@ -37,7 +36,6 @@ interface HeaderProps {
   activeTab: string;
   setActiveTab: (tab: string) => void;
   lang: Language;
-  setLang: (l: Language) => void;
   onPrefetchTab?: (id: string) => void;
   onOpenLogoStudio?: () => void;
 }
@@ -46,7 +44,6 @@ export const Header: React.FC<HeaderProps> = ({
   activeTab,
   setActiveTab,
   lang,
-  setLang,
   onPrefetchTab,
   onOpenLogoStudio,
 }) => {
@@ -64,8 +61,6 @@ export const Header: React.FC<HeaderProps> = ({
     { id: 'contact', labelHi: 'संपर्क व पता', labelGu: 'સંપર્ક અને સરનામું', labelEn: 'Contact' }
   ];
 
-  const tickerServicesList = React.useMemo(() => [...ASTRO_SERVICES, ...ASTRO_SERVICES], []);
-
   const handleServiceClick = (serviceId: string) => {
     if (serviceId === 'kundli-analysis') {
       setActiveTab('kundli');
@@ -81,7 +76,7 @@ export const Header: React.FC<HeaderProps> = ({
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
       const scrollTarget = () => {
-        const targetEl = document.getElementById(`service-${serviceId}`) || document.getElementById('services-section');
+        const targetEl = document.getElementById(`service-${serviceId}`) || document.getElementById('services-section') || document.getElementById('services-section-anchor');
         if (targetEl) {
           targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
@@ -105,7 +100,7 @@ export const Header: React.FC<HeaderProps> = ({
           These stay firmly fixed at the top on mobile as requested! */}
       <header 
         id="main-fixed-brand-header"
-        className="sticky top-0 z-50 bg-[#050714]/95 backdrop-blur-md shadow-lg border-b border-amber-500/20 text-slate-100 print:hidden w-full"
+        className="sticky top-0 z-50 bg-[#050714] md:bg-[#050714]/95 md:backdrop-blur-md shadow-lg border-b border-amber-500/20 text-slate-100 print:hidden w-full"
       >
         {/* Top Bar 1: Sacred royal shloka & contact strip - Maa Majisa perfectly set between Celebrity and Mobile No */}
         <div className="bg-gradient-to-r from-[#050714] via-[#0c1334] to-[#050714] text-amber-200 py-2 sm:py-1.5 px-2 sm:px-4 border-b border-white/10">
@@ -191,7 +186,7 @@ export const Header: React.FC<HeaderProps> = ({
                 </span>
               </span>
               <span className="hidden sm:inline-flex items-center gap-1 text-[10px] sm:text-[11px] bg-[#0c1334] text-[#ffd236] border border-amber-500/30 px-2 sm:px-2.5 py-0.5 rounded-full font-bold shadow-2xs shrink-0 whitespace-nowrap">
-                <span>{lang === 'en' ? `${ASTRO_SERVICES.length} Sacred Solutions` : lang === 'hi' ? `${ASTRO_SERVICES.length} शास्त्रीय समाधान` : `${ASTRO_SERVICES.length} શાસ્ત્રોક્ત ઉપાય`}</span>
+                <span>{TICKER_SERVICES.length} शास्त्रीय समाधान</span>
               </span>
             </div>
 
@@ -203,15 +198,15 @@ export const Header: React.FC<HeaderProps> = ({
               <div className="flex w-max items-center py-0.5">
                 {/* Track 1 */}
                 <div className="services-ticker-track flex items-center gap-2 sm:gap-2.5 pr-2 sm:pr-2.5 shrink-0">
-                  {ASTRO_SERVICES.map((srv, idx) => {
+                  {TICKER_SERVICES.map((srv, idx) => {
                     const Icon = SERVICE_ICONS[srv.id] || Sparkles;
-                    const serviceTitle = lang === 'en' ? srv.titleEn : lang === 'hi' ? srv.titleHi : srv.titleGu;
+                    const serviceTitle = srv.titleHi;
                     return (
                       <button
                         key={`t1-${srv.id}-${idx}`}
                         type="button"
                         onClick={() => handleServiceClick(srv.id)}
-                        className="group/item inline-flex items-center gap-1.5 bg-[#0c1334] hover:bg-[#121a42] border border-white/10 hover:border-amber-400/60 text-slate-100 hover:text-[#fcbb00] px-3 py-0.5 rounded-full text-[13.5px] sm:text-xs font-bold whitespace-nowrap transition-all shadow-xs hover:scale-105 active:scale-95 cursor-pointer shrink-0"
+                        className="group/item inline-flex items-center gap-1.5 bg-[#0c1334] hover:bg-[#121a42] border border-white/10 hover:border-amber-400/60 text-slate-100 hover:text-[#fcbb00] px-3 py-0.5 rounded-full text-[13.5px] sm:text-xs font-bold whitespace-nowrap transition-colors shadow-xs active:scale-95 cursor-pointer shrink-0"
                         title={`${serviceTitle} - क्लिक करें`}
                       >
                         <span className="w-4 h-4 rounded-full bg-amber-500/20 text-[#fcbb00] flex items-center justify-center shrink-0 group-hover/item:bg-amber-500/30">
@@ -226,15 +221,15 @@ export const Header: React.FC<HeaderProps> = ({
 
                 {/* Track 2 (Pixel-exact clone for 100% glitchless seamless loop) */}
                 <div className="services-ticker-track flex items-center gap-2 sm:gap-2.5 pr-2 sm:pr-2.5 shrink-0" aria-hidden="true">
-                  {ASTRO_SERVICES.map((srv, idx) => {
+                  {TICKER_SERVICES.map((srv, idx) => {
                     const Icon = SERVICE_ICONS[srv.id] || Sparkles;
-                    const serviceTitle = lang === 'en' ? srv.titleEn : lang === 'hi' ? srv.titleHi : srv.titleGu;
+                    const serviceTitle = srv.titleHi;
                     return (
                       <button
                         key={`t2-${srv.id}-${idx}`}
                         type="button"
                         onClick={() => handleServiceClick(srv.id)}
-                        className="group/item inline-flex items-center gap-1.5 bg-[#0c1334] hover:bg-[#121a42] border border-white/10 hover:border-amber-400/60 text-slate-100 hover:text-[#fcbb00] px-3 py-0.5 rounded-full text-[13.5px] sm:text-xs font-bold whitespace-nowrap transition-all shadow-xs hover:scale-105 active:scale-95 cursor-pointer shrink-0"
+                        className="group/item inline-flex items-center gap-1.5 bg-[#0c1334] hover:bg-[#121a42] border border-white/10 hover:border-amber-400/60 text-slate-100 hover:text-[#fcbb00] px-3 py-0.5 rounded-full text-[13.5px] sm:text-xs font-bold whitespace-nowrap transition-colors shadow-xs active:scale-95 cursor-pointer shrink-0"
                         title={`${serviceTitle} - क्लिक करें`}
                       >
                         <span className="w-4 h-4 rounded-full bg-amber-500/20 text-[#fcbb00] flex items-center justify-center shrink-0 group-hover/item:bg-amber-500/30">
@@ -324,7 +319,7 @@ export const Header: React.FC<HeaderProps> = ({
         {/* Navigation Links Bar */}
         <nav 
           id="main-navigation-bar"
-          className="border-b bg-[#070b1e]/95 backdrop-blur-md border-white/10 w-full overflow-x-auto no-scrollbar overscroll-x-contain shadow-md"
+          className="border-b bg-[#070b1e] md:bg-[#070b1e]/95 md:backdrop-blur-md border-white/10 w-full overflow-x-auto no-scrollbar overscroll-x-contain shadow-md"
         >
           <div className="max-w-7xl mx-auto px-3 sm:px-4 flex items-center gap-2 py-2 whitespace-nowrap min-w-max">
             <button

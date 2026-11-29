@@ -1,6 +1,6 @@
 import React from 'react';
-import { Phone, Sparkles, ShieldCheck, Award, Star, Compass, HeartHandshake, ScrollText, Flame } from 'lucide-react';
-import { ASTROLOGER_INFO } from '../data/astrologyData';
+import { Phone, Sparkles, HeartHandshake, ScrollText } from 'lucide-react';
+import { ASTROLOGER_INFO } from '../data/brandConfig';
 import { AnimatedLogo } from './AnimatedLogo';
 import { VerifiedBadge } from './VerifiedBadge';
 import { RajputSymbol } from './RajputSymbol';
@@ -166,13 +166,13 @@ export const Hero: React.FC<HeroProps> = ({ setActiveTab, lang, isDark = true, o
                   id={`hero-pill-${idx}`}
                   type="button"
                   onClick={() => {
-                    const el = document.getElementById(targetServiceId) || document.getElementById('services-section');
+                    const el = document.getElementById(targetServiceId) || document.getElementById('services-section') || document.getElementById('services-section-anchor');
                     if (el) {
                       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     } else {
                       setActiveTab('home');
                       setTimeout(() => {
-                        const target = document.getElementById(targetServiceId) || document.getElementById('services-section');
+                        const target = document.getElementById(targetServiceId) || document.getElementById('services-section') || document.getElementById('services-section-anchor');
                         if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
                       }, 150);
                     }
@@ -181,7 +181,7 @@ export const Hero: React.FC<HeroProps> = ({ setActiveTab, lang, isDark = true, o
                   className="inline-flex items-center gap-2 bg-[#0c1334]/80 hover:bg-[#121a42] border border-white/10 hover:border-amber-400/50 px-3 py-1.5 rounded-2xl sm:rounded-full shadow-md transition-all hover:scale-[1.02] active:scale-95 cursor-pointer text-left max-w-full"
                 >
                   <span className="relative flex h-2.5 w-2.5 shrink-0">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                    <span className="hidden sm:inline-flex animate-ping absolute h-full w-full rounded-full bg-amber-400 opacity-75"></span>
                     <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#f99c00]"></span>
                   </span>
                   <span className="text-sm sm:text-sm md:text-base font-bold text-slate-100 hover:text-[#fcbb00] text-center sm:text-left leading-snug">
@@ -244,13 +244,13 @@ export const Hero: React.FC<HeroProps> = ({ setActiveTab, lang, isDark = true, o
             <button
               type="button"
               onClick={() => {
-                const el = document.getElementById('services-section');
+                const el = document.getElementById('services-section') || document.getElementById('services-section-anchor');
                 if (el) {
                   el.scrollIntoView({ behavior: 'smooth' });
                 } else {
                   setActiveTab('home');
                   setTimeout(() => {
-                    document.getElementById('services-section')?.scrollIntoView({ behavior: 'smooth' });
+                    (document.getElementById('services-section') || document.getElementById('services-section-anchor'))?.scrollIntoView({ behavior: 'smooth' });
                   }, 150);
                 }
               }}

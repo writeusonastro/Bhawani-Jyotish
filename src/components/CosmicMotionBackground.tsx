@@ -27,6 +27,20 @@ const NAVAGRAHAS = ['☉ सूर्य', '☽ चंद्र', '♂ मंग
  * - Inner Sanctum (8-pointed Star & Divine ॐ) stays upright with gentle breathing pulse
  */
 export const CosmicMotionBackground: React.FC = React.memo(() => {
+  const [showDesktopWheel, setShowDesktopWheel] = React.useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    return window.innerWidth >= 640;
+  });
+
+  React.useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(min-width: 640px)');
+    const onChange = (e: MediaQueryListEvent) => setShowDesktopWheel(e.matches);
+    setShowDesktopWheel(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none z-0 flex items-center justify-center select-none">
       {/* Background soft golden ambient gradient */}
@@ -37,8 +51,19 @@ export const CosmicMotionBackground: React.FC = React.memo(() => {
         }}
       />
 
-      {/* Dynamic Divine Vedic Kalachakra Stage - Centered in Hero behind Title/Emblem */}
-      <div className="absolute top-[28%] sm:top-[30%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] h-[720px] sm:w-[880px] sm:h-[880px] max-w-none flex items-center justify-center opacity-45 sm:opacity-55 pointer-events-none">
+      {/* Lightweight Mobile Sacred Halo (0 SVG nodes created on mobile) */}
+      {!showDesktopWheel && (
+        <div
+          className="absolute top-[22%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] h-[340px] rounded-full pointer-events-none"
+          style={{
+            background: 'radial-gradient(circle, rgba(249, 156, 0, 0.18) 0%, rgba(98, 95, 255, 0.12) 45%, transparent 72%)',
+          }}
+        />
+      )}
+
+      {/* Dynamic Divine Vedic Kalachakra Stage - Mounted only on Tablet/Desktop (>= 640px) */}
+      {showDesktopWheel && (
+      <div className="flex absolute top-[30%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[880px] h-[880px] max-w-none items-center justify-center opacity-55 pointer-events-none">
         
         {/* Soft Golden Backlight Halo */}
         <div 
@@ -215,6 +240,7 @@ export const CosmicMotionBackground: React.FC = React.memo(() => {
           </svg>
         </div>
       </div>
+      )}
 
       {/* Subtle Celestial Stars */}
       <div className="absolute top-20 left-[18%] text-amber-500/50 text-sm select-none animate-pulse">

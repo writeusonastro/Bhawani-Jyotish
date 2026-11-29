@@ -1,10 +1,12 @@
-import React, { useState } from 'react';
+import React, { useState, lazy, Suspense } from 'react';
 import { ASTROLOGER_INFO } from '../data/astrologyData';
 import { Phone, MessageCircle, Mail, MapPin, Facebook, Instagram, Share2, ShieldCheck, Scale, Lock, FileText, Info } from 'lucide-react';
 import { AnimatedLogo } from './AnimatedLogo';
 import { VerifiedBadge } from './VerifiedBadge';
 import { Language } from '../types/astrology';
-import { LegalModal, LegalTabType } from './LegalModal';
+import type { LegalTabType } from './LegalModal';
+
+const LegalModal = lazy(() => import('./LegalModal').then(m => ({ default: m.LegalModal })));
 
 interface FooterProps {
   setActiveTab: (tab: string) => void;
@@ -521,13 +523,17 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab, lang, onOpenLogoSt
         </div>
       </div>
 
-      {/* Interactive Comprehensive Legal Modal */}
-      <LegalModal
-        isOpen={legalModalOpen}
-        onClose={() => setLegalModalOpen(false)}
-        initialTab={legalModalTab}
-        lang={lang}
-      />
+      {/* Interactive Comprehensive Legal Modal (Lazy-loaded on demand) */}
+      {legalModalOpen && (
+        <Suspense fallback={null}>
+          <LegalModal
+            isOpen={legalModalOpen}
+            onClose={() => setLegalModalOpen(false)}
+            initialTab={legalModalTab}
+            lang={lang}
+          />
+        </Suspense>
+      )}
     </footer>
   );
 };

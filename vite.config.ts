@@ -8,7 +8,7 @@ export default defineConfig(() => {
     base: process.env.VITE_BASE || '/',
     plugins: [react(), tailwindcss()],
     optimizeDeps: {
-      include: ['react', 'react-dom', 'lucide-react', 'motion/react'],
+      include: ['react', 'react-dom', 'lucide-react'],
     },
     resolve: {
       alias: {
@@ -44,6 +44,9 @@ export default defineConfig(() => {
             }
             if (id.includes('vedicCalculations') || id.includes('vedicAstrologyEngine')) {
               return 'engine-vedic';
+            }
+            if (id.includes('brandConfig')) {
+              return 'brand-config';
             }
             if (id.includes('astrologyData')) {
               return 'data-astrology';

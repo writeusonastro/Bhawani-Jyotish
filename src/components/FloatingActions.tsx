@@ -1,6 +1,6 @@
 import React from 'react';
-import { PhoneCall, MessageCircle, Phone, ShieldCheck, Globe } from 'lucide-react';
-import { ASTROLOGER_INFO, getWhatsAppConsultationMessage } from '../data/astrologyData';
+import { PhoneCall, MessageCircle, ShieldCheck, Globe } from 'lucide-react';
+import { ASTROLOGER_INFO, getWhatsAppConsultationMessage } from '../data/brandConfig';
 import { VerifiedBadge } from './VerifiedBadge';
 
 interface FloatingActionsProps {

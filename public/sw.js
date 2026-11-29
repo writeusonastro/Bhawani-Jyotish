@@ -1,9 +1,9 @@
-// Bhavani Jyotish Ultra-Fast Service Worker (Instant 0ms Page Load)
-const CACHE_NAME = 'bhawani-cache-v2';
+// Bhavani Jyotish Ultra-Fast Service Worker (Instant Mobile Page Loads + Font/Asset Caching)
+const CACHE_NAME = 'bhawani-cache-v5';
 const STATIC_ASSETS = [
   '/',
-  '/index.html',
   '/swastik.svg',
+  '/swastik.png',
   '/logo.png'
 ];
 
@@ -28,6 +28,7 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
 
   // Never cache API routes
@@ -35,7 +36,24 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Navigation requests (HTML): Stale-While-Revalidate for sub-second opening
+  // Google Fonts: Cache-First for instant 0ms Hindi font rendering on repeat mobile visits
+  if (url.hostname === 'fonts.gstatic.com' || url.hostname === 'fonts.googleapis.com') {
+    event.respondWith(
+      caches.match(event.request).then((cached) => {
+        if (cached) return cached;
+        return fetch(event.request).then((networkRes) => {
+          if (networkRes && networkRes.status === 200) {
+            const clone = networkRes.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
+          return networkRes;
+        }).catch(() => cached);
+      })
+    );
+    return;
+  }
+
+  // Navigation requests (HTML): Stale-While-Revalidate for sub-second mobile opening
   if (event.request.mode === 'navigate') {
     event.respondWith(
       caches.match(event.request).then((cachedResponse) => {
@@ -55,15 +73,12 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Static Assets (JS, CSS, Images, Fonts): Cache-First
+  // Static Assets (Hashed JS/CSS, Images, Icons): Cache-First
   if (
-    url.pathname.startsWith('/assets/') ||
-    url.pathname.endsWith('.js') ||
-    url.pathname.endsWith('.css') ||
-    url.pathname.endsWith('.woff2') ||
-    url.pathname.endsWith('.png') ||
-    url.pathname.endsWith('.jpg') ||
-    url.pathname.endsWith('.svg')
+    url.origin === self.location.origin &&
+    (url.pathname.startsWith('/assets/') ||
+      url.pathname.startsWith('/services/') ||
+      /\.(js|css|woff2|png|jpg|jpeg|webp|svg|ico)$/i.test(url.pathname))
   ) {
     event.respondWith(
       caches.match(event.request).then((cached) => {

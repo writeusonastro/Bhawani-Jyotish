@@ -1,5 +1,6 @@
 import express from "express";
 import type { Request, Response } from "express";
+import fs from "fs";
 import path from "path";
 import compression from "compression";
 import { createServer as createViteServer } from "vite";
@@ -14,7 +15,7 @@ const PORT = 3000;
 // Enable ultra-fast gzip/deflate compression for all requests
 app.use(compression({
   level: 6,
-  threshold: 1024, // compress anything above 1kb
+  threshold: 512,
 }));
 
 // Canonical 301 Redirect for www to non-www and protocol consistency
@@ -28,8 +29,18 @@ app.use((req: Request, res: Response, next) => {
 
 app.use(express.json());
 
-// Serve static assets from public folder (favicon, icons, images, sitemap, robots, etc.)
-app.use(express.static(path.join(process.cwd(), "public")));
+// Serve static assets from public folder with aggressive mobile caching (keep sw.js uncached)
+app.use(express.static(path.join(process.cwd(), "public"), {
+  maxAge: "30d",
+  etag: true,
+  setHeaders: (res, filePath) => {
+    if (filePath.endsWith("sw.js")) {
+      res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+    } else if (/\.(jpg|jpeg|png|webp|svg|ico|woff2)$/i.test(filePath)) {
+      res.setHeader("Cache-Control", "public, max-age=2592000, immutable");
+    }
+  },
+}));
 
 // Direct fallbacks for favicon and logo to guarantee 0 error responses in browser devtools
 app.get("/favicon.ico", (_req: Request, res: Response) => {
@@ -290,12 +301,12 @@ export function classifyGeoToLanguage(
   const reg = (regionName || '').toLowerCase().trim();
   const city = (cityName || '').toLowerCase().trim();
 
-  // 1. Outside India -> Abroad (USA, UK, Canada, Australia, UAE, Europe, etc.) -> English ('en')
+  // Website is strictly Hindi-only across all regions
   if (cCode && cCode !== 'IN' && cCode !== 'INDIA') {
     return {
-      language: 'en',
+      language: 'hi',
       zone: 'abroad',
-      reason: `विदेश / International NRI audience (${countryCode || 'Outside India'})`
+      reason: `विदेश / International NRI audience (${countryCode || 'Outside India'}) - Hindi`
     };
   }
 
@@ -379,9 +390,9 @@ export function classifyGeoToLanguage(
 
   if (isSouthIndia) {
     return {
-      language: 'en',
+      language: 'hi',
       zone: 'south_india',
-      reason: 'दक्षिण भारत क्षेत्र (South India: TN, KA, KL, AP, Telangana) - English'
+      reason: 'दक्षिण भारत क्षेत्र (South India) - Hindi'
     };
   }
 
@@ -729,7 +740,7 @@ app.post("/api/astrology/consult", async (req: Request, res: Response) => {
 जातक का प्रश्न: "${question}"
 ${rashi ? `जातक की राशि: ${rashi}` : ""}
 ${birthDetails ? `जन्म विवरण: ${JSON.stringify(birthDetails)}` : ""}
-भाषा प्राथमिकता: ${lang || 'हिंदी'} (Vedic Hindi with authentic Sanskrit shlokas and astrological warmth)
+भाषा प्राथमिकता: शुद्ध हिंदी (Vedic Hindi with authentic Sanskrit shlokas and astrological warmth)
 
 कृपया वैदिक ज्योतिष (पाराशर होरा शास्त्र, नवग्रह प्रभाव, गोचर, दशा, रत्न व सरल सात्विक उपाय) के आधार पर गहन, सकारात्मक, मार्गदर्शनकारी और सटीक फलादेश उत्तर दें।
 उत्तर की संरचना:
@@ -772,12 +783,22 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distPath = path.join(process.cwd(), "dist");
+    const indexHtmlPath = path.join(distPath, "index.html");
+    const cachedIndexHtml = fs.existsSync(indexHtmlPath)
+      ? fs.readFileSync(indexHtmlPath, "utf-8")
+      : null;
+
     app.use(
       express.static(distPath, {
         maxAge: "1d",
+        etag: true,
         setHeaders: (res, filePath) => {
-          if (filePath.includes("/assets/")) {
+          if (filePath.endsWith("sw.js")) {
+            res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+          } else if (filePath.includes("/assets/")) {
             res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+          } else if (/\.(jpg|jpeg|png|webp|svg|ico|woff2)$/i.test(filePath)) {
+            res.setHeader("Cache-Control", "public, max-age=2592000, immutable");
           } else {
             res.setHeader("Cache-Control", "public, max-age=3600");
           }
@@ -785,9 +806,14 @@ async function startServer() {
       })
     );
     app.get("*", (_req: Request, res: Response) => {
+      res.setHeader("Content-Type", "text/html; charset=utf-8");
       res.setHeader("Cache-Control", "public, max-age=60, s-maxage=300, stale-while-revalidate=86400");
       res.setHeader("X-Content-Type-Options", "nosniff");
-      res.sendFile(path.join(distPath, "index.html"));
+      res.setHeader("Link", "<https://fonts.googleapis.com>; rel=preconnect, <https://fonts.gstatic.com>; rel=preconnect; crossorigin");
+      if (cachedIndexHtml) {
+        return res.send(cachedIndexHtml);
+      }
+      return res.sendFile(indexHtmlPath);
     });
   }
 
