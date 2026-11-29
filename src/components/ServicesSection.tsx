@@ -353,9 +353,9 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
         </div>
 
         {/* Quick Problem Shortcuts */}
-        <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap pt-2.5 border-t border-white/10 mt-2 text-xs">
-          <span className="text-amber-400 font-extrabold flex items-center gap-1 shrink-0 text-[11px] sm:text-xs">
-            <Sparkles className="w-3 h-3 text-[#ffd236]" />
+        <div className="flex items-center gap-2 flex-wrap pt-3 border-t border-white/10 mt-2 text-xs">
+          <span className="text-amber-400 font-extrabold flex items-center gap-1 shrink-0 text-xs">
+            <Sparkles className="w-3.5 h-3.5 text-[#ffd236]" />
             <span>त्वरित समाधान:</span>
           </span>
           {QUICK_PROBLEM_TAGS.map((tag, idx) => (
@@ -366,10 +366,10 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                 setSelectedCategory('all');
                 setSearchQuery(tag.search);
               }}
-              className={`text-[11px] sm:text-xs px-2.5 py-1 rounded-full font-bold transition-all border ${
+              className={`text-xs px-3 py-1 rounded-full font-bold transition-all border ${
                 searchQuery === tag.search
                   ? 'bg-amber-400 text-black border-amber-300 font-black'
-                  : 'bg-white/5 hover:bg-amber-500/15 text-slate-300 hover:text-amber-200 border-white/10 hover:border-amber-400/30'
+                  : 'bg-white/5 hover:bg-amber-500/15 text-slate-200 hover:text-amber-200 border-white/10 hover:border-amber-400/30'
               }`}
             >
               {tag.label}
@@ -428,7 +428,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
 
                     {/* Popular Badge */}
                     {srv.popular && (
-                      <div className="absolute top-2.5 right-2.5 bg-gradient-to-r from-[#f99c00] via-[#fcbb00] to-[#ffd236] text-black text-[11px] font-black px-2.5 py-0.5 rounded-full shadow-lg border border-amber-200/90 flex items-center gap-1 z-10">
+                      <div className="absolute top-2.5 right-2.5 bg-gradient-to-r from-[#f99c00] via-[#fcbb00] to-[#ffd236] text-black text-xs font-black px-3 py-0.5 rounded-full shadow-lg border border-amber-200/90 flex items-center gap-1 z-10">
                         <Sparkles className="w-3 h-3 fill-black text-black" />
                         <span>{lang === 'en' ? 'Popular' : 'लोकप्रिय'}</span>
                       </div>
@@ -443,19 +443,19 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                   {/* Card Body Details */}
                   <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
                     <div>
-                      <h3 className="font-yatra text-lg sm:text-xl transition-colors mb-2 font-black text-[#ffd236] group-hover:text-[#fcbb00] leading-snug">
+                      <h3 className="font-yatra text-xl sm:text-xl transition-colors mb-2 font-black text-[#ffd236] group-hover:text-[#fcbb00] leading-snug">
                         {title}
                       </h3>
 
-                      <p className="text-xs mb-4 leading-relaxed font-bold text-slate-300 line-clamp-2">
+                      <p className="text-sm sm:text-xs mb-4 leading-relaxed font-bold text-slate-200 line-clamp-3 sm:line-clamp-2">
                         {srv.subtitle}
                       </p>
 
-                      <div className="space-y-2 mb-5 text-xs font-bold text-slate-200">
+                      <div className="space-y-2 mb-5 text-sm sm:text-xs font-bold text-slate-100">
                         {srv.keyBenefits.slice(0, 2).map((benefit, idx) => (
                           <div key={idx} className="flex items-start gap-2">
-                            <CheckCircle className="w-4 h-4 text-[#f99c00] shrink-0 mt-0.5" />
-                            <span className="line-clamp-1">{benefit}</span>
+                            <CheckCircle className="w-4 h-4 text-[#f99c00] shrink-0 mt-1 sm:mt-0.5" />
+                            <span className="line-clamp-2 sm:line-clamp-1">{benefit}</span>
                           </div>
                         ))}
                       </div>
@@ -465,10 +465,10 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                     <div className="pt-3.5 border-t border-white/10 flex items-center mt-auto">
                       <a
                         href={`tel:${ASTROLOGER_INFO.phonePrimary}`}
-                        className="w-full font-black py-2.5 rounded-xl text-xs sm:text-sm transition-all text-center border flex items-center justify-center gap-2 shadow-md bg-gradient-to-r from-[#f99c00] to-[#fcbb00] hover:from-[#fcbb00] hover:to-[#ffd236] text-black border-amber-200 active:scale-95"
+                        className="w-full font-black py-3 sm:py-2.5 rounded-xl text-sm transition-all text-center border flex items-center justify-center gap-2 shadow-md bg-gradient-to-r from-[#f99c00] to-[#fcbb00] hover:from-[#fcbb00] hover:to-[#ffd236] text-black border-amber-200 active:scale-95"
                         title={`पंडित जी से सीधा संपर्क: ${ASTROLOGER_INFO.phonePrimary}`}
                       >
-                        <Phone className="w-3.5 h-3.5 text-black animate-pulse" />
+                        <Phone className="w-4 h-4 text-black animate-pulse shrink-0" />
                         <span>सीधा फोन लगाएं: {ASTROLOGER_INFO.phonePrimary}</span>
                       </a>
                     </div>

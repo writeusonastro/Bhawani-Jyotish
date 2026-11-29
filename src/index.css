@@ -102,7 +102,7 @@
 }
 
 .font-jakarta {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Mukta', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-weight: 600;
 }
 
@@ -116,6 +116,91 @@
   font-family: 'Mukta', 'Plus Jakarta Sans', sans-serif;
   font-weight: 700;
   letter-spacing: normal !important;
+}
+
+/* ========================================================================= */
+/* MOBILE TYPOGRAPHY BOOST (< 640px): Crisp, large, effortless Hindi reading */
+/* Devanagari renders ~18% optically smaller than Latin at equal px sizes.   */
+/* ========================================================================= */
+@media screen and (max-width: 639px) {
+  :root {
+    --text-xs: 0.9375rem;           /* 15px (up from 12px) */
+    --text-xs--line-height: 1.45;
+    --text-sm: 1.0625rem;           /* 17px (up from 14px) */
+    --text-sm--line-height: 1.5;
+    --text-base: 1.125rem;          /* 18px (up from 16px) */
+    --text-base--line-height: 1.55;
+    --text-lg: 1.25rem;             /* 20px (up from 18px) */
+    --text-lg--line-height: 1.4;
+    --text-xl: 1.4375rem;           /* 23px (up from 20px) */
+    --text-xl--line-height: 1.35;
+    --text-2xl: 1.6875rem;          /* 27px (up from 24px) */
+    --text-2xl--line-height: 1.3;
+    --text-3xl: 2rem;               /* 32px (up from 30px) */
+    --text-3xl--line-height: 1.22;
+  }
+
+  body {
+    font-size: 17px;
+    line-height: 1.65;
+  }
+
+  input, select, textarea {
+    font-size: max(16px, 1rem);
+  }
+
+  /* Uplift hardcoded sub-12px classes inside main content & footer on mobile */
+  main [class*="text-[8px]"],
+  main [class*="text-[9px]"],
+  main [class*="text-[10px]"],
+  main [class*="text-[10.5px]"],
+  footer [class*="text-[8px]"],
+  footer [class*="text-[9px]"],
+  footer [class*="text-[10px]"] {
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  main [class*="text-[11px]"],
+  main [class*="text-[11.5px]"],
+  footer [class*="text-[11px]"] {
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  /* Preserve exact A4 dimensions & typography inside Kundli PDF print sheets */
+  #kundli-print-root,
+  #kundli-print-container,
+  .print-page {
+    --text-xs: 0.75rem;
+    --text-xs--line-height: 1.3333;
+    --text-sm: 0.875rem;
+    --text-sm--line-height: 1.4286;
+    --text-base: 1rem;
+    --text-base--line-height: 1.5;
+    --text-lg: 1.125rem;
+    --text-lg--line-height: 1.5556;
+    --text-xl: 1.25rem;
+    --text-xl--line-height: 1.4;
+    --text-2xl: 1.5rem;
+    --text-2xl--line-height: 1.3333;
+    --text-3xl: 1.875rem;
+    --text-3xl--line-height: 1.2;
+  }
+
+  #kundli-print-root [class*="text-[10px]"],
+  #kundli-print-container [class*="text-[10px]"],
+  .print-page [class*="text-[10px]"] {
+    font-size: 10px;
+    line-height: 1.3;
+  }
+
+  #kundli-print-root [class*="text-[11px]"],
+  #kundli-print-container [class*="text-[11px]"],
+  .print-page [class*="text-[11px]"] {
+    font-size: 11px;
+    line-height: 1.35;
+  }
 }
 
 .font-rozha {

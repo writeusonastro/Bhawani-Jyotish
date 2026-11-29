@@ -28,37 +28,37 @@ export const FloatingActions: React.FC<FloatingActionsProps> = ({
         className="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-[#181210] border-t-2 border-[#FF671F] shadow-[0_-6px_25px_rgba(0,0,0,0.5)] px-2.5 pt-2 pb-3 select-none print:hidden"
         style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
       >
-        {/* Single Balanced Top Strip: Left [बिना प्रतीक्षा सीधा संवाद] | Center [USA, UK, Canada, Australia, UAE] | Right [35+ वर्ष अनुभव] */}
-        <div className="flex items-center justify-between gap-1 sm:gap-2 px-0.5 mb-1.5 text-[9px] min-[370px]:text-[10px] sm:text-[11px] text-amber-200">
+        {/* Single Balanced Top Strip */}
+        <div className="flex items-center justify-between gap-1.5 px-0.5 mb-2 text-[11px] min-[380px]:text-[11.5px] text-amber-200">
           {/* Left: Instant Direct Consultation */}
-          <div className="flex items-center gap-1 shrink-0 font-bold text-stone-200">
+          <div className="flex items-center gap-1 shrink-0 font-bold text-stone-100">
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500 shrink-0"></span>
             <span className="whitespace-nowrap">
-              {lang === 'en' ? 'Direct Consultation' : lang === 'hi' ? 'बिना प्रतीक्षा सीधा संवाद' : 'સીધો સંવાદ'}
+              {lang === 'en' ? 'Direct Call' : lang === 'hi' ? 'सीधा संवाद' : 'સીધો સંવાદ'}
             </span>
           </div>
 
-          {/* Center: In Between - Global NRI Countries */}
-          <div className="flex items-center justify-center gap-1 font-bold text-amber-300 bg-black/40 px-1.5 py-0.5 rounded-full border border-amber-500/30 whitespace-nowrap text-[8.5px] min-[370px]:text-[9.5px] tracking-tight">
-            <Globe className="w-2.5 h-2.5 text-amber-400 shrink-0" />
-            <span>USA, UK, Canada, Australia, UAE</span>
+          {/* Center: Global NRI Countries */}
+          <div className="flex items-center justify-center gap-1 font-bold text-amber-300 bg-black/40 px-2 py-0.5 rounded-full border border-amber-500/30 whitespace-nowrap text-[10.5px] min-[380px]:text-[11px] tracking-tight truncate">
+            <Globe className="w-3 h-3 text-amber-400 shrink-0" />
+            <span>USA • UK • Canada • UAE</span>
           </div>
 
           {/* Right: 35+ Years Experience */}
-          <div className="flex items-center gap-1 text-[9px] min-[370px]:text-[10px] text-amber-300 shrink-0 font-semibold bg-amber-950/80 px-1.5 py-0.5 rounded-full border border-amber-600/40 whitespace-nowrap">
-            <ShieldCheck className="w-2.5 h-2.5 text-emerald-400 shrink-0" />
+          <div className="flex items-center gap-1 text-[10.5px] min-[380px]:text-[11px] text-amber-300 shrink-0 font-bold bg-amber-950/80 px-2 py-0.5 rounded-full border border-amber-600/40 whitespace-nowrap">
+            <ShieldCheck className="w-3 h-3 text-emerald-400 shrink-0" />
             <span>
-              {lang === 'en' ? '35+ Yrs Exp' : lang === 'gu' ? '૩૫+ વર્ષ અનુભવ' : '35+ वर्ष अनुभव'}
+              {lang === 'en' ? '35+ Yrs' : lang === 'gu' ? '૩૫+ વર્ષ' : '35+ वर्ष'}
             </span>
           </div>
         </div>
 
-        {/* Action Buttons Row: 68% Direct Call | 32% WhatsApp */}
+        {/* Action Buttons Row: Direct Call | WhatsApp */}
         <div className="grid grid-cols-12 gap-2 items-center">
-          {/* Main Direct Call Button - Deep Navy Blue (Royal Navy) with Gold accents for utmost clarity & regal look */}
+          {/* Main Direct Call Button */}
           <a
             href={`tel:${ASTROLOGER_INFO.phoneRaw || '+919909087902'}`}
-            className="col-span-8 relative overflow-hidden flex items-center justify-start gap-2.5 bg-gradient-to-r from-[#0B2545] via-[#133E7C] to-[#081B33] hover:from-[#133E7C] hover:to-[#0B2545] text-white py-2 px-3 rounded-xl shadow-lg shadow-slate-950/70 border-2 border-amber-300 active:scale-98 transition-transform"
+            className="col-span-8 relative overflow-hidden flex items-center justify-start gap-2 bg-gradient-to-r from-[#0B2545] via-[#133E7C] to-[#081B33] hover:from-[#133E7C] hover:to-[#0B2545] text-white py-2 px-2.5 rounded-xl shadow-lg shadow-slate-950/70 border-2 border-amber-300 active:scale-98 transition-transform"
             title={`पंडित जी को सीधे कॉल करें: ${ASTROLOGER_INFO.phonePrimary}`}
           >
             <div className="relative flex items-center justify-center w-8 h-8 rounded-full bg-white text-[#0B2545] shadow-md shrink-0">
@@ -67,31 +67,31 @@ export const FloatingActions: React.FC<FloatingActionsProps> = ({
 
             <div className="flex flex-col items-start leading-tight min-w-0 flex-1">
               <div className="flex items-center gap-1.5 w-full">
-                <span className="font-mukta text-xs sm:text-sm font-extrabold text-amber-300 tracking-wide truncate">
+                <span className="font-mukta text-[14px] font-extrabold text-amber-300 tracking-wide truncate">
                   {lang === 'en' ? 'Direct Call' : lang === 'hi' ? 'सीधा कॉल करें' : 'સીધો કોલ કરો'}
                 </span>
-                <span className="text-[10px] bg-white/20 text-amber-200 px-1.5 py-0.2 rounded font-outfit font-bold leading-tight border border-amber-300/40">
+                <span className="text-[10.5px] bg-white/20 text-amber-200 px-1.5 py-0.2 rounded font-outfit font-bold leading-tight border border-amber-300/40 shrink-0">
                   Global
                 </span>
               </div>
-              <span className="text-sm sm:text-base phone-crisp font-black text-white tracking-wide truncate leading-tight drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
+              <span className="text-[15.5px] phone-crisp font-black text-white tracking-wide truncate leading-tight drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
                 {ASTROLOGER_INFO.phonePrimary}
               </span>
             </div>
           </a>
 
-          {/* WhatsApp Direct Chat Button (Worldwide Free Calling & Chat) */}
+          {/* WhatsApp Direct Chat Button */}
           <a
             href={`https://wa.me/${ASTROLOGER_INFO.whatsappRaw || '919909087902'}?text=${encodeURIComponent(getWhatsAppConsultationMessage(lang))}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="col-span-4 flex items-center justify-center gap-1.5 bg-gradient-to-r from-[#25D366] to-[#128C7E] hover:from-[#20bd5a] hover:to-[#0f7a6e] text-white py-2.5 px-2 rounded-xl shadow-md border border-emerald-300 active:scale-98 transition-transform text-center"
+            className="col-span-4 flex items-center justify-center gap-1.5 bg-gradient-to-r from-[#25D366] to-[#128C7E] hover:from-[#20bd5a] hover:to-[#0f7a6e] text-white py-2.5 px-1.5 rounded-xl shadow-md border border-emerald-300 active:scale-98 transition-transform text-center"
             title="WhatsApp पर मुफ्त चैट या कॉल करें (Worldwide Free)"
           >
             <MessageCircle className="w-4 h-4 text-white shrink-0 fill-current" />
-            <div className="flex flex-col items-start leading-tight text-left">
-              <span className="font-bold text-xs">WhatsApp</span>
-              <span className="text-[10px] text-emerald-100 font-medium">Free Call</span>
+            <div className="flex flex-col items-start leading-tight text-left min-w-0">
+              <span className="font-bold text-[13px] whitespace-nowrap">WhatsApp</span>
+              <span className="text-[11px] text-emerald-100 font-semibold whitespace-nowrap">Free Call</span>
             </div>
           </a>
         </div>

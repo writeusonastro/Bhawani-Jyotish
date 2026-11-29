@@ -108,16 +108,16 @@ export const Header: React.FC<HeaderProps> = ({
         className="sticky top-0 z-50 bg-[#050714]/95 backdrop-blur-md shadow-lg border-b border-amber-500/20 text-slate-100 print:hidden w-full"
       >
         {/* Top Bar 1: Sacred royal shloka & contact strip - Maa Majisa perfectly set between Celebrity and Mobile No */}
-        <div className="bg-gradient-to-r from-[#050714] via-[#0c1334] to-[#050714] text-amber-200 py-1.5 px-2 sm:px-4 border-b border-white/10">
+        <div className="bg-gradient-to-r from-[#050714] via-[#0c1334] to-[#050714] text-amber-200 py-2 sm:py-1.5 px-2 sm:px-4 border-b border-white/10">
           <div className="max-w-7xl mx-auto flex items-center justify-between gap-1 sm:gap-3 w-full">
             
             {/* 1. LEFT: Celebrity Astrologer Badge */}
             <div className="flex items-center gap-1.5 shrink-0">
-              <span className="bg-gradient-to-r from-[#f99c00] via-[#fcbb00] to-[#ffd236] text-black px-1.5 min-[370px]:px-2.5 py-0.5 rounded-full text-[10px] min-[370px]:text-[11px] sm:text-xs font-black shadow-xs flex items-center gap-1 border border-amber-300 shrink-0 whitespace-nowrap">
-                <Star className="w-2.5 h-2.5 min-[370px]:w-3 min-[370px]:h-3 text-black fill-black shrink-0" />
-                <span className="font-extrabold tracking-tight min-[370px]:tracking-normal">
-                  <span className="inline min-[370px]:hidden">सेलिब्रिटी</span>
-                  <span className="hidden min-[370px]:inline">सेलिब्रिटी ज्योतिषी</span>
+              <span className="bg-gradient-to-r from-[#f99c00] via-[#fcbb00] to-[#ffd236] text-black px-2 min-[430px]:px-2.5 py-0.5 rounded-full text-[12px] sm:text-xs font-black shadow-xs flex items-center gap-1 border border-amber-300 shrink-0 whitespace-nowrap">
+                <Star className="w-3 h-3 text-black fill-black shrink-0" />
+                <span className="font-extrabold tracking-tight min-[430px]:tracking-normal">
+                  <span className="inline min-[430px]:hidden">सेलिब्रिटी</span>
+                  <span className="hidden min-[430px]:inline">सेलिब्रिटी ज्योतिषी</span>
                 </span>
               </span>
               <span className="hidden md:inline-flex items-center gap-1 text-[11px] bg-[#0c1334] text-cyan-200 border border-cyan-400/40 px-2.5 py-0.5 rounded-full font-bold shadow-xs shrink-0 whitespace-nowrap">
@@ -129,10 +129,10 @@ export const Header: React.FC<HeaderProps> = ({
 
             {/* 2. CENTER: Maa Majisa Kripa (Directly in between Celebrity & Mobile No) */}
             <div className="flex items-center justify-center text-center px-0.5 sm:px-1 shrink-0 flex-1 min-w-0">
-              <div className="inline-flex items-center justify-center gap-1 sm:gap-1.5 text-[#ffd236] text-[11.5px] min-[360px]:text-xs min-[400px]:text-[13px] sm:text-sm font-yatra font-black tracking-wide whitespace-nowrap drop-shadow-sm">
-                <span className="text-[#f99c00] text-[9px] min-[360px]:text-[10px] sm:text-xs shrink-0">✦</span>
+              <div className="inline-flex items-center justify-center gap-1 sm:gap-1.5 text-[#ffd236] text-[13.5px] min-[380px]:text-[14.5px] sm:text-sm font-yatra font-black tracking-wide whitespace-nowrap drop-shadow-sm">
+                <span className="text-[#f99c00] text-[10px] sm:text-xs shrink-0">✦</span>
                 <span className="text-amber-100 font-black drop-shadow-[0_1px_4px_rgba(249,156,0,0.4)]">माँ माजीसा कृपा</span>
-                <span className="text-[#f99c00] text-[9px] min-[360px]:text-[10px] sm:text-xs shrink-0">✦</span>
+                <span className="text-[#f99c00] text-[10px] sm:text-xs shrink-0">✦</span>
               </div>
             </div>
 
@@ -163,13 +163,13 @@ export const Header: React.FC<HeaderProps> = ({
               {/* Direct Phone Call Button */}
               <a 
                 href={`tel:${ASTROLOGER_INFO.phonePrimary}`}
-                className="flex items-center gap-1 min-[370px]:gap-1.5 font-black text-black hover:text-black transition-all bg-gradient-to-r from-[#f99c00] via-[#fcbb00] to-[#ffd236] hover:scale-105 border border-amber-300 px-1.5 min-[370px]:px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-md sm:rounded-lg shadow-sm text-[11px] sm:text-[13px] whitespace-nowrap shrink-0 group font-yatra"
+                className="flex items-center gap-1 min-[430px]:gap-1.5 font-black text-black hover:text-black transition-all bg-gradient-to-r from-[#f99c00] via-[#fcbb00] to-[#ffd236] hover:scale-105 border border-amber-300 px-2 min-[430px]:px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-md sm:rounded-lg shadow-sm text-[12.5px] sm:text-[13px] whitespace-nowrap shrink-0 group font-yatra"
                 title={`पंडिट जी को सीधे कॉल करें: ${ASTROLOGER_INFO.phonePrimary}`}
               >
-                <Phone className="w-2.5 h-2.5 min-[370px]:w-3.5 min-[370px]:h-3.5 text-black animate-pulse shrink-0 fill-black" />
-                <span className="phone-crisp tracking-tight min-[370px]:tracking-wide text-black font-black">
-                  <span className="inline min-[370px]:hidden">{ASTROLOGER_INFO.phonePrimary.replace('+91 ', '')}</span>
-                  <span className="hidden min-[370px]:inline">{ASTROLOGER_INFO.phonePrimary}</span>
+                <Phone className="w-3 h-3 min-[430px]:w-3.5 min-[430px]:h-3.5 text-black animate-pulse shrink-0 fill-black" />
+                <span className="phone-crisp tracking-tight min-[430px]:tracking-wide text-black font-black">
+                  <span className="inline min-[430px]:hidden">{ASTROLOGER_INFO.phonePrimary.replace('+91 ', '')}</span>
+                  <span className="hidden min-[430px]:inline">{ASTROLOGER_INFO.phonePrimary}</span>
                 </span>
               </a>
             </div>
@@ -184,8 +184,8 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="max-w-7xl mx-auto flex items-center gap-2 sm:gap-3">
             {/* Pinned Left Pill Badges */}
             <div className="flex items-center gap-1.5 shrink-0 z-10">
-              <span className="bg-gradient-to-r from-[#625fff] to-[#6366f1] text-white px-2 sm:px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-black shadow-xs flex items-center gap-1 border border-indigo-400/50 shrink-0 whitespace-nowrap">
-                <Sparkles className="w-3 h-3 text-[#ffd236] shrink-0" />
+              <span className="bg-gradient-to-r from-[#625fff] to-[#6366f1] text-white px-2.5 py-0.5 rounded-full text-[12.5px] sm:text-xs font-black shadow-xs flex items-center gap-1 border border-indigo-400/50 shrink-0 whitespace-nowrap">
+                <Sparkles className="w-3.5 h-3.5 text-[#ffd236] shrink-0" />
                 <span>
                   {lang === 'en' ? 'Vedic Services' : lang === 'hi' ? 'समस्त सेवाएं' : 'તમામ સેવાઓ'}
                 </span>
@@ -211,7 +211,7 @@ export const Header: React.FC<HeaderProps> = ({
                         key={`t1-${srv.id}-${idx}`}
                         type="button"
                         onClick={() => handleServiceClick(srv.id)}
-                        className="group/item inline-flex items-center gap-1.5 bg-[#0c1334] hover:bg-[#121a42] border border-white/10 hover:border-amber-400/60 text-slate-200 hover:text-[#fcbb00] px-2.5 sm:px-3 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-all shadow-xs hover:scale-105 active:scale-95 cursor-pointer shrink-0"
+                        className="group/item inline-flex items-center gap-1.5 bg-[#0c1334] hover:bg-[#121a42] border border-white/10 hover:border-amber-400/60 text-slate-100 hover:text-[#fcbb00] px-3 py-0.5 rounded-full text-[13.5px] sm:text-xs font-bold whitespace-nowrap transition-all shadow-xs hover:scale-105 active:scale-95 cursor-pointer shrink-0"
                         title={`${serviceTitle} - क्लिक करें`}
                       >
                         <span className="w-4 h-4 rounded-full bg-amber-500/20 text-[#fcbb00] flex items-center justify-center shrink-0 group-hover/item:bg-amber-500/30">
@@ -234,7 +234,7 @@ export const Header: React.FC<HeaderProps> = ({
                         key={`t2-${srv.id}-${idx}`}
                         type="button"
                         onClick={() => handleServiceClick(srv.id)}
-                        className="group/item inline-flex items-center gap-1.5 bg-[#0c1334] hover:bg-[#121a42] border border-white/10 hover:border-amber-400/60 text-slate-200 hover:text-[#fcbb00] px-2.5 sm:px-3 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-all shadow-xs hover:scale-105 active:scale-95 cursor-pointer shrink-0"
+                        className="group/item inline-flex items-center gap-1.5 bg-[#0c1334] hover:bg-[#121a42] border border-white/10 hover:border-amber-400/60 text-slate-100 hover:text-[#fcbb00] px-3 py-0.5 rounded-full text-[13.5px] sm:text-xs font-bold whitespace-nowrap transition-all shadow-xs hover:scale-105 active:scale-95 cursor-pointer shrink-0"
                         title={`${serviceTitle} - क्लिक करें`}
                       >
                         <span className="w-4 h-4 rounded-full bg-amber-500/20 text-[#fcbb00] flex items-center justify-center shrink-0 group-hover/item:bg-amber-500/30">
@@ -256,14 +256,14 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Brand identity */}
           <div 
             onClick={() => setActiveTab('home')}
-            className="cursor-pointer flex items-center gap-2 sm:gap-3 group w-full md:w-auto"
+            className="cursor-pointer flex items-center gap-2.5 sm:gap-3 group w-full md:w-auto"
           >
             <div className="shrink-0">
               <AnimatedLogo size="responsive" lang={lang} onOpenStudio={onOpenLogoStudio} />
             </div>
             <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-1 sm:gap-2 flex-wrap">
-                <h1 className="font-mukta font-extrabold text-lg sm:text-2xl md:text-3xl royal-gold-gradient-text tracking-normal flex items-center gap-1 sm:gap-1.5 leading-tight">
+              <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                <h1 className="font-mukta font-extrabold text-[22px] sm:text-2xl md:text-3xl royal-gold-gradient-text tracking-normal flex items-center gap-1 sm:gap-1.5 leading-tight">
                   <span className="truncate">
                     {lang === 'en' ? 'Bhavani Jyotish' : lang === 'gu' ? 'ભવાની જ્યોતિષ' : 'भवानी ज्योतिष'}
                   </span>
@@ -278,12 +278,12 @@ export const Header: React.FC<HeaderProps> = ({
                     } 
                   />
                 </h1>
-                <span className="inline-flex sm:hidden items-center gap-0.5 text-[9px] sm:text-[10px] px-1.5 py-0.5 rounded-full font-bold border bg-[#0c1334] border-amber-500/40 text-[#ffd236] shadow-xs whitespace-nowrap">
+                <span className="inline-flex sm:hidden items-center gap-1 text-[11.5px] px-2 py-0.5 rounded-full font-bold border bg-[#0c1334] border-amber-500/40 text-[#ffd236] shadow-xs whitespace-nowrap">
                   <span>{lang === 'en' ? 'Reg:' : lang === 'gu' ? 'નોંધણી:' : 'पंजी:'} {ASTROLOGER_INFO.registrationNo}</span>
                   <VerifiedBadge size="xs" tooltipText={lang === 'en' ? 'Govt. Registered' : lang === 'gu' ? 'સરકારી પ્રમાણિત' : 'शासकीय पंजीकृत'} />
                 </span>
               </div>
-              <p className="text-[10.5px] sm:text-sm text-slate-300 font-medium tracking-wide truncate leading-tight mt-0.5">
+              <p className="text-[13.5px] sm:text-sm text-slate-200 font-bold tracking-wide leading-snug mt-0.5 line-clamp-1">
                 {lang === 'en'
                   ? ASTROLOGER_INFO.taglineEn
                   : lang === 'hi'
@@ -311,13 +311,13 @@ export const Header: React.FC<HeaderProps> = ({
           b) Navigation Links: Mukhya Dwar, Dainik Rashifal, Janam Kundli, Vivah Milan... */}
       <div className="relative z-30 bg-[#070b1e] print:hidden w-full">
         {/* Mobile Action Call Banner */}
-        <div className="block md:hidden max-w-7xl mx-auto px-2.5 py-1.5 border-b border-white/10 bg-[#070b1e]">
+        <div className="block md:hidden max-w-7xl mx-auto px-2.5 py-2 border-b border-white/10 bg-[#070b1e]">
           <a
             href={`tel:${ASTROLOGER_INFO.phonePrimary}`}
-            className="flex items-center justify-center gap-2 bg-gradient-to-r from-[#f99c00] via-[#fcbb00] to-[#ffd236] text-black font-yatra tracking-wide px-3 py-2 rounded-xl text-xs sm:text-sm shadow-[0_0_15px_rgba(249,156,0,0.3)] border border-amber-200 active:scale-95 text-center font-black w-full"
+            className="flex items-center justify-center gap-2 bg-gradient-to-r from-[#f99c00] via-[#fcbb00] to-[#ffd236] text-black font-yatra tracking-wide px-3 py-2.5 rounded-xl text-[15px] shadow-[0_0_15px_rgba(249,156,0,0.3)] border border-amber-200 active:scale-95 text-center font-black w-full leading-snug"
           >
-            <Phone className="w-3.5 h-3.5 text-black shrink-0 animate-pulse" />
-            <span>पंडित जी से सीधा संपर्क व परामर्श: {ASTROLOGER_INFO.phonePrimary}</span>
+            <Phone className="w-4 h-4 text-black shrink-0 animate-pulse" />
+            <span>सीधा संपर्क व परामर्श: {ASTROLOGER_INFO.phonePrimary}</span>
           </a>
         </div>
 
@@ -326,14 +326,14 @@ export const Header: React.FC<HeaderProps> = ({
           id="main-navigation-bar"
           className="border-b bg-[#070b1e]/95 backdrop-blur-md border-white/10 w-full overflow-x-auto no-scrollbar overscroll-x-contain shadow-md"
         >
-          <div className="max-w-7xl mx-auto px-3 sm:px-4 flex items-center gap-1.5 py-1.5 whitespace-nowrap min-w-max">
+          <div className="max-w-7xl mx-auto px-3 sm:px-4 flex items-center gap-2 py-2 whitespace-nowrap min-w-max">
             <button
               type="button"
               onClick={() => setActiveTab('home')}
-              className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all ${
+              className={`px-4 py-2 sm:py-1.5 rounded-lg text-[15px] sm:text-sm font-bold transition-all ${
                 activeTab === 'home'
                   ? 'bg-gradient-to-r from-[#f99c00] via-[#fcbb00] to-[#ffd236] text-black shadow-[0_0_15px_rgba(249,156,0,0.35)] border border-amber-200'
-                  : 'text-slate-300 hover:text-white hover:bg-white/10'
+                  : 'text-slate-200 hover:text-white hover:bg-white/10'
               }`}
             >
               {lang === 'en' ? '🏛️ Raj Darbar' : lang === 'hi' ? '🏛️ मुख्य द्वार' : '🏛️ મુખપૃષ્ઠ'}
@@ -346,10 +346,10 @@ export const Header: React.FC<HeaderProps> = ({
                 onClick={() => setActiveTab(item.id)}
                 onMouseEnter={() => onPrefetchTab?.(item.id)}
                 onTouchStart={() => onPrefetchTab?.(item.id)}
-                className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all ${
+                className={`px-4 py-2 sm:py-1.5 rounded-lg text-[15px] sm:text-sm font-bold transition-all ${
                   activeTab === item.id
                     ? 'bg-gradient-to-r from-[#f99c00] via-[#fcbb00] to-[#ffd236] text-black shadow-[0_0_15px_rgba(249,156,0,0.35)] border border-amber-200'
-                    : 'text-slate-300 hover:text-white hover:bg-white/10'
+                    : 'text-slate-200 hover:text-white hover:bg-white/10'
                 }`}
               >
                 {lang === 'en' ? item.labelEn : lang === 'hi' ? item.labelHi : item.labelGu}

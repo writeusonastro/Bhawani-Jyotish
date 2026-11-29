@@ -184,7 +184,7 @@ export const Hero: React.FC<HeroProps> = ({ setActiveTab, lang, isDark = true, o
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
                     <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#f99c00]"></span>
                   </span>
-                  <span className="text-[11px] sm:text-xs md:text-sm font-bold text-slate-200 hover:text-[#fcbb00] text-center sm:text-left leading-snug">
+                  <span className="text-sm sm:text-sm md:text-base font-bold text-slate-100 hover:text-[#fcbb00] text-center sm:text-left leading-snug">
                     {item[lang]}
                   </span>
                 </button>
@@ -193,9 +193,9 @@ export const Hero: React.FC<HeroProps> = ({ setActiveTab, lang, isDark = true, o
           </div>
 
           {/* Related High-Ranking SEO Keywords Strip */}
-          <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 max-w-4xl mx-auto mb-6 px-2">
-            <span className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-black uppercase tracking-wider text-amber-300 bg-[#0c1334] px-2.5 py-0.5 rounded-full border border-amber-500/40 shadow-xs">
-              <Sparkles className="w-3 h-3 text-[#f99c00]" />
+          <div className="flex flex-wrap items-center justify-center gap-2 max-w-4xl mx-auto mb-6 px-2">
+            <span className="inline-flex items-center gap-1 text-xs font-black uppercase tracking-wider text-amber-300 bg-[#0c1334] px-3 py-1 rounded-full border border-amber-500/40 shadow-xs">
+              <Sparkles className="w-3.5 h-3.5 text-[#f99c00]" />
               <span>{lang === 'en' ? 'Top SEO Keywords:' : lang === 'hi' ? 'शीर्ष रैंकिंग कीवर्ड्स:' : 'ટોચના સર્ચ કીવર્ડ્સ:'}</span>
             </span>
             {TOP_SEO_HERO_TAGS.map((tag, tIdx) => (
@@ -213,7 +213,7 @@ export const Hero: React.FC<HeroProps> = ({ setActiveTab, lang, isDark = true, o
                     }, 150);
                   }
                 }}
-                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold bg-[#070b1e] hover:bg-[#0c1334] text-slate-300 hover:text-[#ffd236] border border-white/10 hover:border-amber-400/50 transition-all cursor-pointer shadow-xs"
+                className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-[#070b1e] hover:bg-[#0c1334] text-slate-200 hover:text-[#ffd236] border border-white/10 hover:border-amber-400/50 transition-all cursor-pointer shadow-xs"
                 title={`High Volume Astrological Search Query: ${tag.phrase}`}
               >
                 <span className="text-[#f99c00] font-bold">#</span>
