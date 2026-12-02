@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="72%">
+      <stop offset="0%" stop-color="#1d244b"/>
+      <stop offset="55%" stop-color="#0a102b"/>
+      <stop offset="100%" stop-color="#050714"/>
+    </radialGradient>
+    <radialGradient id="glowAura" cx="50%" cy="48%" r="42%">
+      <stop offset="0%" stop-color="#ffd236" stop-opacity="0.38"/>
+      <stop offset="55%" stop-color="#f99c00" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#f99c00" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff2b0"/>
+      <stop offset="45%" stop-color="#ffd236"/>
+      <stop offset="100%" stop-color="#c97200"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#065f46"/>
+    </linearGradient>
+    <radialGradient id="flame" cx="50%" cy="65%" r="50%">
+      <stop offset="0%" stop-color="#fff"/>
+      <stop offset="45%" stop-color="#ffe066"/>
+      <stop offset="85%" stop-color="#ff7a00"/>
+      <stop offset="100%" stop-color="#ff4500" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softGlow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <ellipse cx="400" cy="220" rx="340" ry="200" fill="url(#glowAura)"/>
+  <!-- Sacred Home Temple Arch (Griha Shanti) -->
+  <path d="M180,385 L180,210 C180,105 290,58 400,40 C510,58 620,105 620,210 L620,385" fill="none" stroke="url(#gold)" stroke-width="4" opacity="0.8"/>
+  <path d="M202,385 L202,216 C202,124 300,82 400,66 C500,82 598,124 598,216 L598,385" fill="none" stroke="#ffd236" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.5"/>
+  <!-- Top Auspicious Moon & Peace Mandala -->
+  <g transform="translate(400, 128)" filter="url(#softGlow)">
+    <circle cx="0" cy="0" r="36" fill="none" stroke="#ffd236" stroke-width="1.5" opacity="0.55"/>
+    <path d="M-12,-18 A22,22 0 1,0 18,12 A17,17 0 1,1 -12,-18 Z" fill="url(#gold)"/>
+    <circle cx="14" cy="-12" r="4" fill="#fff5cc"/>
+  </g>
+  <!-- Sacred Mango Leaves Behind Kalash -->
+  <g transform="translate(400, 232)">
+    <path d="M0,0 C-28,-55 -68,-52 -82,-12 C-48,-8 -22,-2 0,0Z" fill="url(#leaf)" stroke="#6ee7b7" stroke-width="1"/>
+    <path d="M0,0 C28,-55 68,-52 82,-12 C48,-8 22,-2 0,0Z" fill="url(#leaf)" stroke="#6ee7b7" stroke-width="1"/>
+    <path d="M0,-6 C-18,-66 -46,-76 -54,-38 C-30,-22 -14,-10 0,-6Z" fill="url(#leaf)" stroke="#6ee7b7" stroke-width="1"/>
+    <path d="M0,-6 C18,-66 46,-76 54,-38 C30,-22 14,-10 0,-6Z" fill="url(#leaf)" stroke="#6ee7b7" stroke-width="1"/>
+    <!-- Sacred Coconut -->
+    <ellipse cx="0" cy="-22" rx="28" ry="34" fill="#7c3f18" stroke="#d99152" stroke-width="2"/>
+    <path d="M-12,-42 Q0,-34 12,-42" fill="none" stroke="#ffd236" stroke-width="2"/>
+  </g>
+  <!-- Golden Griha Shanti Purna Kalash -->
+  <g transform="translate(400, 240)">
+    <ellipse cx="0" cy="0" rx="44" ry="10" fill="url(#gold)" stroke="#fff4bf" stroke-width="1.5"/>
+    <path d="M-38,0 Q-34,18 -46,32 C-74,60 -70,115 -34,136 L34,136 C70,115 74,60 46,32 Q34,18 38,0 Z" fill="url(#gold)" stroke="#ffe57f" stroke-width="2"/>
+    <!-- Sacred Red Tilak & Harmony Heart Motif -->
+    <path d="M0,96 C-26,78 -28,54 -12,48 C-4,45 0,53 0,53 C0,53 4,45 12,48 C28,54 26,78 0,96 Z" fill="#b91c1c" stroke="#fff2a8" stroke-width="1.5"/>
+  </g>
+  <!-- Two Warm Peaceful Family Diyas Flanking the Home Temple -->
+  <g transform="translate(262, 355)">
+    <path d="M-34,0 Q0,24 34,0 Q14,-6 0,-3 Q-14,-6 -34,0 Z" fill="url(#gold)" stroke="#fff2a8" stroke-width="1.3"/>
+    <ellipse cx="0" cy="-22" rx="18" ry="26" fill="url(#flame)" filter="url(#softGlow)"/>
+    <path d="M0,-38 Q9,-15 0,-3 Q-9,-15 0,-38 Z" fill="#fff9db"/>
+  </g>
+  <g transform="translate(538, 355)">
+    <path d="M-34,0 Q0,24 34,0 Q14,-6 0,-3 Q-14,-6 -34,0 Z" fill="url(#gold)" stroke="#fff2a8" stroke-width="1.3"/>
+    <ellipse cx="0" cy="-22" rx="18" ry="26" fill="url(#flame)" filter="url(#softGlow)"/>
+    <path d="M0,-38 Q9,-15 0,-3 Q-9,-15 0,-38 Z" fill="#fff9db"/>
+  </g>
+  <!-- Floor Line -->
+  <line x1="120" y1="385" x2="680" y2="385" stroke="url(#gold)" stroke-width="2" opacity="0.6"/>
+  <!-- Ambient Celestial Stars -->
+  <g fill="#ffe885" opacity="0.75">
+    <circle cx="110" cy="95" r="2.2"/><circle cx="145" cy="175" r="1.8"/><circle cx="690" cy="100" r="2.4"/>
+    <circle cx="655" cy="185" r="1.9"/><circle cx="290" cy="70" r="1.7"/><circle cx="510" cy="70" r="1.7"/>
+  </g>
+</svg>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="46%" r="72%">
+      <stop offset="0%" stop-color="#381124"/>
+      <stop offset="52%" stop-color="#140a24"/>
+      <stop offset="100%" stop-color="#050714"/>
+    </radialGradient>
+    <radialGradient id="heartAura" cx="50%" cy="45%" r="45%">
+      <stop offset="0%" stop-color="#ff6b9d" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#f99c00" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#f99c00" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff3b8"/>
+      <stop offset="45%" stop-color="#ffd236"/>
+      <stop offset="100%" stop-color="#b85d00"/>
+    </linearGradient>
+    <linearGradient id="roseGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffd1dc"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#be123c"/>
+    </linearGradient>
+    <radialGradient id="agni" cx="50%" cy="70%" r="55%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="35%" stop-color="#ffe066"/>
+      <stop offset="75%" stop-color="#ff671f"/>
+      <stop offset="100%" stop-color="#ff3b00" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <ellipse cx="400" cy="210" rx="340" ry="200" fill="url(#heartAura)"/>
+  <!-- Sacred Radiant Mandala Circle -->
+  <g transform="translate(400,195)" opacity="0.4">
+    <circle r="145" fill="none" stroke="#ffd236" stroke-width="1.5" stroke-dasharray="6 6"/>
+    <circle r="118" fill="none" stroke="#fb7185" stroke-width="1.2"/>
+  </g>
+  <!-- Sacred Glowing Heart Framing Intertwined Wedding Rings -->
+  <path d="M400,300 C288,236 276,135 338,108 C368,95 390,115 400,132 C410,115 432,95 462,108 C524,135 512,236 400,300 Z" fill="#be123c" fill-opacity="0.16" stroke="url(#roseGold)" stroke-width="3.5" filter="url(#glow)"/>
+  <!-- Twin Intertwined Golden Wedding Rings (Unbreakable Marital Bond) -->
+  <g transform="translate(400, 192)" filter="url(#glow)">
+    <circle cx="-36" cy="0" r="48" fill="none" stroke="url(#gold)" stroke-width="10"/>
+    <circle cx="-36" cy="0" r="48" fill="none" stroke="#fff7cc" stroke-width="2" opacity="0.8"/>
+    <circle cx="36" cy="0" r="48" fill="none" stroke="url(#gold)" stroke-width="10"/>
+    <circle cx="36" cy="0" r="48" fill="none" stroke="#fff7cc" stroke-width="2" opacity="0.8"/>
+    <!-- Diamond Solitaire Sparkle on Top of Bond -->
+    <polygon points="0,-54 11,-40 0,-26 -11,-40" fill="#fff7cc" stroke="#ffd236" stroke-width="1.5"/>
+  </g>
+  <!-- Sacred Wedding Havan Agni Kund (Gauri-Shankar Anushthan) -->
+  <g transform="translate(400, 368)">
+    <ellipse cx="0" cy="-24" rx="46" ry="38" fill="url(#agni)" filter="url(#glow)"/>
+    <path d="M0,-54 Q18,-22 0,-6 Q-18,-22 0,-54 Z" fill="#fff9db"/>
+    <polygon points="-78,0 78,0 62,24 -62,24" fill="#92400e" stroke="url(#gold)" stroke-width="2"/>
+    <polygon points="-64,-10 64,-10 78,0 -78,0" fill="#b45309" stroke="#ffd236" stroke-width="1.5"/>
+  </g>
+  <!-- Delicate Marigold & Rose Petals Floating -->
+  <g fill="#fb7185" opacity="0.65">
+    <ellipse cx="185" cy="140" rx="10" ry="5" transform="rotate(-25 185 140)"/>
+    <ellipse cx="615" cy="150" rx="10" ry="5" transform="rotate(30 615 150)"/>
+    <ellipse cx="220" cy="295" rx="9" ry="4.5" transform="rotate(20 220 295)"/>
+    <ellipse cx="585" cy="285" rx="9" ry="4.5" transform="rotate(-35 585 285)"/>
+  </g>
+  <g fill="#ffe885" opacity="0.8">
+    <circle cx="150" cy="90" r="2.2"/><circle cx="650" cy="95" r="2.2"/>
+    <circle cx="240" cy="70" r="1.8"/><circle cx="560" cy="70" r="1.8"/>
+  </g>
+</svg>

@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#1e1b38"/>
+      <stop offset="55%" stop-color="#0a0e26"/>
+      <stop offset="100%" stop-color="#040611"/>
+    </radialGradient>
+    <radialGradient id="aura" cx="50%" cy="46%" r="42%">
+      <stop offset="0%" stop-color="#ffd236" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#f99c00" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#f99c00" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff0a6"/>
+      <stop offset="35%" stop-color="#ffd236"/>
+      <stop offset="70%" stop-color="#e59300"/>
+      <stop offset="100%" stop-color="#8a4b00"/>
+    </linearGradient>
+    <linearGradient id="pot" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7a4200"/>
+      <stop offset="28%" stop-color="#ffd236"/>
+      <stop offset="55%" stop-color="#fff3b8"/>
+      <stop offset="82%" stop-color="#d48200"/>
+      <stop offset="100%" stop-color="#5e2e00"/>
+    </linearGradient>
+    <linearGradient id="lotus" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ff8fb1"/>
+      <stop offset="60%" stop-color="#d92b6b"/>
+      <stop offset="100%" stop-color="#7a0d38"/>
+    </linearGradient>
+    <radialGradient id="flame" cx="50%" cy="65%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#ffe46b"/>
+      <stop offset="80%" stop-color="#ff7b00"/>
+      <stop offset="100%" stop-color="#ff4500" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <ellipse cx="400" cy="215" rx="340" ry="200" fill="url(#aura)"/>
+  <!-- Sacred radiating rays -->
+  <g stroke="#ffd236" stroke-opacity="0.16" stroke-width="1.5">
+    <circle cx="400" cy="205" r="165" fill="none" stroke-dasharray="4 6"/>
+    <circle cx="400" cy="205" r="135" fill="none"/>
+    <line x1="400" y1="20" x2="400" y2="390"/>
+    <line x1="215" y1="205" x2="585" y2="205"/>
+    <line x1="270" y1="75" x2="530" y2="335"/>
+    <line x1="530" y1="75" x2="270" y2="335"/>
+  </g>
+  <!-- Floor glow -->
+  <ellipse cx="400" cy="378" rx="280" ry="34" fill="#000" fill-opacity="0.55"/>
+  <ellipse cx="400" cy="368" rx="220" ry="18" fill="#f99c00" fill-opacity="0.18"/>
+  <!-- Pink Lotus Petals Base -->
+  <g transform="translate(400, 342)">
+    <path d="M-125,0 Q-85,-42 -25,-12 Q-65,18 -125,0Z" fill="url(#lotus)" stroke="#ffb8ce" stroke-width="1"/>
+    <path d="M125,0 Q85,-42 25,-12 Q65,18 125,0Z" fill="url(#lotus)" stroke="#ffb8ce" stroke-width="1"/>
+    <path d="M-90,12 Q-52,-48 0,-18 Q-35,24 -90,12Z" fill="url(#lotus)" stroke="#ffc4d6" stroke-width="1.2"/>
+    <path d="M90,12 Q52,-48 0,-18 Q35,24 90,12Z" fill="url(#lotus)" stroke="#ffc4d6" stroke-width="1.2"/>
+    <path d="M-44,18 Q0,-46 44,18 Q0,34 -44,18Z" fill="url(#lotus)" stroke="#ffd6e3" stroke-width="1.3"/>
+  </g>
+  <!-- Overflowing Gold Coins inside Kalash mouth -->
+  <g filter="url(#glow)">
+    <ellipse cx="365" cy="145" rx="20" ry="9" fill="url(#gold)" stroke="#fff3b8" stroke-width="1"/>
+    <ellipse cx="435" cy="145" rx="20" ry="9" fill="url(#gold)" stroke="#fff3b8" stroke-width="1"/>
+    <ellipse cx="385" cy="132" rx="22" ry="10" fill="url(#gold)" stroke="#fff3b8" stroke-width="1.2"/>
+    <ellipse cx="418" cy="130" rx="22" ry="10" fill="url(#gold)" stroke="#fff3b8" stroke-width="1.2"/>
+    <ellipse cx="400" cy="116" rx="24" ry="11" fill="url(#gold)" stroke="#ffffff" stroke-width="1.2"/>
+    <!-- Floating sparkles / gold coins falling -->
+    <circle cx="322" cy="108" r="10" fill="url(#gold)" stroke="#fff4bf" stroke-width="1"/>
+    <circle cx="482" cy="112" r="11" fill="url(#gold)" stroke="#fff4bf" stroke-width="1"/>
+    <circle cx="445" cy="86" r="8" fill="url(#gold)" stroke="#fff4bf" stroke-width="1"/>
+    <circle cx="355" cy="82" r="9" fill="url(#gold)" stroke="#fff4bf" stroke-width="1"/>
+  </g>
+  <!-- Sacred Golden Kuber Kalash -->
+  <g>
+    <!-- Neck rim -->
+    <ellipse cx="400" cy="154" rx="68" ry="16" fill="url(#pot)" stroke="#fff2a8" stroke-width="2"/>
+    <path d="M342,154 Q346,178 334,195 C292,232 296,310 348,342 L452,342 C504,310 508,232 466,195 Q454,178 458,154 Z" fill="url(#pot)" stroke="#ffe57f" stroke-width="2"/>
+    <!-- Ornate Decorative Bands -->
+    <path d="M335,195 Q400,214 465,195" fill="none" stroke="#8a4000" stroke-width="3"/>
+    <path d="M336,199 Q400,218 464,199" fill="none" stroke="#fff2a8" stroke-width="1.5"/>
+    <!-- Sacred Swastik on Kalash -->
+    <g transform="translate(400,268)" stroke="#991b1b" stroke-width="5.5" stroke-linecap="round" fill="none">
+      <line x1="-24" y1="0" x2="24" y2="0"/>
+      <line x1="0" y1="-24" x2="0" y2="24"/>
+      <line x1="0" y1="-24" x2="20" y2="-24"/>
+      <line x1="24" y1="0" x2="24" y2="20"/>
+      <line x1="0" y1="24" x2="-20" y2="24"/>
+      <line x1="-24" y1="0" x2="-24" y2="-20"/>
+      <circle cx="-11" cy="-11" r="2.6" fill="#991b1b" stroke="none"/>
+      <circle cx="11" cy="-11" r="2.6" fill="#991b1b" stroke="none"/>
+      <circle cx="-11" cy="11" r="2.6" fill="#991b1b" stroke="none"/>
+      <circle cx="11" cy="11" r="2.6" fill="#991b1b" stroke="none"/>
+    </g>
+  </g>
+  <!-- Scattered Gold Coins on Floor -->
+  <g>
+    <ellipse cx="268" cy="360" rx="18" ry="7" fill="url(#gold)" stroke="#fff3b8" stroke-width="1"/>
+    <ellipse cx="294" cy="372" rx="18" ry="7" fill="url(#gold)" stroke="#fff3b8" stroke-width="1"/>
+    <ellipse cx="282" cy="350" rx="17" ry="6.5" fill="url(#gold)" stroke="#fff3b8" stroke-width="1"/>
+    <ellipse cx="520" cy="360" rx="18" ry="7" fill="url(#gold)" stroke="#fff3b8" stroke-width="1"/>
+    <ellipse cx="496" cy="372" rx="18" ry="7" fill="url(#gold)" stroke="#fff3b8" stroke-width="1"/>
+    <ellipse cx="536" cy="348" rx="16" ry="6" fill="url(#gold)" stroke="#fff3b8" stroke-width="1"/>
+  </g>
+  <!-- Left & Right Brass Diyas -->
+  <g transform="translate(175,342)">
+    <path d="M-42,0 Q0,30 42,0 Q18,-8 0,-4 Q-18,-8 -42,0 Z" fill="url(#pot)" stroke="#ffe57f" stroke-width="1.5"/>
+    <ellipse cx="0" cy="-26" rx="22" ry="30" fill="url(#flame)" filter="url(#glow)"/>
+    <path d="M0,-44 Q11,-18 0,-4 Q-11,-18 0,-44 Z" fill="#fff7cc"/>
+  </g>
+  <g transform="translate(625,342)">
+    <path d="M-42,0 Q0,30 42,0 Q18,-8 0,-4 Q-18,-8 -42,0 Z" fill="url(#pot)" stroke="#ffe57f" stroke-width="1.5"/>
+    <ellipse cx="0" cy="-26" rx="22" ry="30" fill="url(#flame)" filter="url(#glow)"/>
+    <path d="M0,-44 Q11,-18 0,-4 Q-11,-18 0,-44 Z" fill="#fff7cc"/>
+  </g>
+  <!-- Twinkling Star Particles -->
+  <g fill="#ffe885" opacity="0.8">
+    <circle cx="130" cy="90" r="2.2"/><circle cx="220" cy="65" r="1.8"/><circle cx="660" cy="85" r="2.5"/>
+    <circle cx="700" cy="160" r="1.6"/><circle cx="110" cy="210" r="2"/><circle cx="590" cy="145" r="2.2"/>
+    <circle cx="245" cy="175" r="1.8"/><circle cx="565" cy="235" r="2"/>
+  </g>
+</svg>

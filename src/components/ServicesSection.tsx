@@ -405,8 +405,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
           {filteredServices.map((srv) => {
             const IconComp = ICON_MAP[srv.icon] || ScrollText;
             const rawImage = srv.image || `/services/${srv.id}.jpg`;
-            const imageSrc = `${rawImage}?v=7`;
-            const secondarySrc = srv.secondaryImage ? `${srv.secondaryImage}?v=7` : undefined;
+            const imageSrc = `${rawImage}?v=8`;
+            const secondarySrc = srv.secondaryImage ? `${srv.secondaryImage}?v=8` : undefined;
             const title = lang === 'en' ? srv.titleEn : lang === 'hi' ? srv.titleHi : srv.titleGu;
 
             return (

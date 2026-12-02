@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#2a1608"/>
+      <stop offset="55%" stop-color="#0c1026"/>
+      <stop offset="100%" stop-color="#050714"/>
+    </radialGradient>
+    <radialGradient id="yantraGlow" cx="50%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#ffd236" stop-opacity="0.4"/>
+      <stop offset="60%" stop-color="#f99c00" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#f99c00" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldPlate" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff2a8"/>
+      <stop offset="30%" stop-color="#ffd236"/>
+      <stop offset="70%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="400" cy="225" r="220" fill="url(#yantraGlow)"/>
+  <!-- Outer Bhupura Sacred Yantra Frame -->
+  <g transform="translate(400,225)">
+    <!-- 8-Petal Lotus Ring Behind Yantra -->
+    <g fill="#f99c00" fill-opacity="0.18" stroke="#ffd236" stroke-width="1.5">
+      <ellipse cx="0" cy="-145" rx="22" ry="42"/>
+      <ellipse cx="0" cy="145" rx="22" ry="42"/>
+      <ellipse cx="-145" cy="0" rx="42" ry="22"/>
+      <ellipse cx="145" cy="0" rx="42" ry="22"/>
+      <ellipse cx="102" cy="-102" rx="22" ry="42" transform="rotate(45 102 -102)"/>
+      <ellipse cx="-102" cy="-102" rx="22" ry="42" transform="rotate(-45 -102 -102)"/>
+      <ellipse cx="102" cy="102" rx="22" ry="42" transform="rotate(-45 102 102)"/>
+      <ellipse cx="-102" cy="102" rx="22" ry="42" transform="rotate(45 -102 102)"/>
+    </g>
+    <!-- Golden Embossed Vyapar Vridhi Yantra Plate -->
+    <rect x="-126" y="-126" width="252" height="252" rx="14" fill="#130e1c" stroke="url(#goldPlate)" stroke-width="5"/>
+    <rect x="-112" y="-112" width="224" height="224" rx="8" fill="none" stroke="#ffd236" stroke-width="1.8" opacity="0.8"/>
+    <!-- 3x3 Sacred Prosperity Yantra Grid -->
+    <g stroke="#ffd236" stroke-width="2" opacity="0.85">
+      <line x1="-112" y1="-37" x2="112" y2="-37"/>
+      <line x1="-112" y1="37" x2="112" y2="37"/>
+      <line x1="-37" y1="-112" x2="-37" y2="112"/>
+      <line x1="37" y1="-112" x2="37" y2="112"/>
+    </g>
+    <!-- Center Glowing Swastik Medallion -->
+    <circle cx="0" cy="0" r="32" fill="#2b1206" stroke="url(#goldPlate)" stroke-width="3" filter="url(#glow)"/>
+    <g stroke="#ffd236" stroke-width="4.5" stroke-linecap="round" fill="none">
+      <line x1="-15" y1="0" x2="15" y2="0"/>
+      <line x1="0" y1="-15" x2="0" y2="15"/>
+      <line x1="0" y1="-15" x2="13" y2="-15"/>
+      <line x1="15" y1="0" x2="15" y2="13"/>
+      <line x1="0" y1="15" x2="-13" y2="15"/>
+      <line x1="-15" y1="0" x2="-15" y2="-13"/>
+    </g>
+    <!-- Corner Sacred Bindus & Triangles (Vyapar Vridhi Geometry) -->
+    <g fill="#ffd236" opacity="0.9">
+      <polygon points="-75,-88 -90,-60 -60,-60" fill="none" stroke="#ffd236" stroke-width="2"/>
+      <polygon points="75,-88 60,-60 90,-60" fill="none" stroke="#ffd236" stroke-width="2"/>
+      <polygon points="-75,88 -90,60 -60,60" fill="none" stroke="#ffd236" stroke-width="2"/>
+      <polygon points="75,88 60,60 90,60" fill="none" stroke="#ffd236" stroke-width="2"/>
+      <circle cx="0" cy="-74" r="7"/><circle cx="0" cy="74" r="7"/>
+      <circle cx="-74" cy="0" r="7"/><circle cx="74" cy="0" r="7"/>
+    </g>
+    <!-- Upward Golden Prosperity Growth Arrows on Left & Right -->
+    <g stroke="url(#goldPlate)" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.75">
+      <polyline points="-255,70 -220,30 -195,48 -160,-15"/>
+      <polyline points="-178,-12 -160,-15 -158,4"/>
+      <polyline points="160,70 195,30 220,48 255,-15"/>
+      <polyline points="237,-12 255,-15 257,4"/>
+    </g>
+  </g>
+  <!-- Sparkles -->
+  <g fill="#fff2a8" opacity="0.8">
+    <circle cx="120" cy="95" r="2.5"/><circle cx="680" cy="95" r="2.5"/>
+    <circle cx="145" cy="340" r="2"/><circle cx="655" cy="340" r="2"/>
+    <circle cx="400" cy="32" r="3"/><circle cx="400" cy="418" r="3"/>
+  </g>
+</svg>
