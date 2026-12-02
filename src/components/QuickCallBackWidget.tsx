@@ -47,6 +47,10 @@ export const QuickCallBackWidget: React.FC<QuickCallBackWidgetProps> = ({ lang, 
 
     const message = `🙏 *सादर प्रणाम पंडित जी*\n\n*वेबसाइट से नया कॉल-बैक अनुरोध:*\n👤 *नाम:* ${name.trim() || 'जातक'}\n📞 *फोन नंबर:* ${cleanPhone}\n❓ *समस्या:* ${problemText}\n\n_कृपया यथाशीघ्र संपर्क करने की कृपा करें।_`;
 
+    if (typeof window !== 'undefined' && typeof (window as unknown as { gtag_report_conversion?: () => void }).gtag_report_conversion === 'function') {
+      (window as unknown as { gtag_report_conversion: () => void }).gtag_report_conversion();
+    }
+
     setSubmitted(true);
   };
 

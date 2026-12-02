@@ -1,5 +1,5 @@
 // Bhavani Jyotish Ultra-Fast Service Worker (Instant Mobile Page Loads + Font/Asset Caching)
-const CACHE_NAME = 'bhawani-cache-v6';
+const CACHE_NAME = 'bhawani-cache-v7';
 const STATIC_ASSETS = [
   '/',
   '/swastik.svg',
